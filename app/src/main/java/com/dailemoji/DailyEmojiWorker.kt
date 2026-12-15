@@ -7,7 +7,10 @@ import java.util.concurrent.TimeUnit
 class DailyEmojiWorker(context: Context, params: WorkerParameters) : CoroutineWorker(context, params) {
     override suspend fun doWork(): Result {
         val ids = androidx.glance.appwidget.GlanceAppWidgetManager(applicationContext).getGlanceIds(DailyMojiWidget::class.java)
-        if (ids.isNotEmpty()) DailyMojiWidget().updateAll(applicationContext)
+        if (ids.isNotEmpty()) {
+            WidgetPreferences.publish(applicationContext)
+            DailyMojiWidget().updateAll(applicationContext)
+        }
         return Result.success()
     }
     companion object {

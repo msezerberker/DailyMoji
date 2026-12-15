@@ -8,6 +8,10 @@ import androidx.compose.ui.unit.sp
 import androidx.glance.GlanceId
 import androidx.glance.GlanceModifier
 import androidx.glance.LocalSize
+import androidx.glance.LocalContext
+import androidx.glance.currentState
+import androidx.glance.state.PreferencesGlanceStateDefinition
+import androidx.datastore.preferences.core.Preferences as GlancePreferences
 import androidx.glance.background
 import androidx.glance.action.clickable
 import androidx.glance.action.actionStartActivity
@@ -22,16 +26,24 @@ import androidx.glance.unit.ColorProvider
 
 class DailyMojiWidget : GlanceAppWidget() {
     override val sizeMode = SizeMode.Exact
+    override val stateDefinition = PreferencesGlanceStateDefinition
     override suspend fun provideGlance(context: Context, id: GlanceId) {
-        val emoji = EmojiRepository.today(context)
-        val english = Preferences.english(context)
-        val colors = palette(Preferences.theme(context))
-        val font = Preferences.fontPercent(context) / 100f
-        val opacity = Preferences.opacity(context)
-        val meaning = Preferences.showMeaning(context)
-        val example = Preferences.showExample(context)
-        val secondary = Preferences.showSecondary(context)
-        provideContent { EmojiCard(emoji, english, colors, font, opacity, meaning, example, secondary) }
+        provideContent {
+            val state = currentState<GlancePreferences>()
+            val local = LocalContext.current
+            val emoji = EmojiRepository.today(local)
+            val english = state[WidgetPreferences.english] ?: Preferences.english(local)
+            val colors = palette(state[WidgetPreferences.theme] ?: Preferences.theme(local))
+            val font = (state[WidgetPreferences.font] ?: Preferences.fontPercent(local)) / 100f
+            val opacity = state[WidgetPreferences.opacity] ?: Preferences.opacity(local)
+            val meaning = state[WidgetPreferences.meaning] ?: Preferences.showMeaning(local)
+            val example = state[WidgetPreferences.example] ?: Preferences.showExample(local)
+            val secondary = state[WidgetPreferences.secondary] ?: Preferences.showSecondary(local)
+            // Read the revision in composition so daily and settings updates invalidate live sessions.
+            androidx.compose.runtime.key(state[WidgetPreferences.revision]) {
+                EmojiCard(emoji, english, colors, font, opacity, meaning, example, secondary)
+            }
+        }
     }
 }
 

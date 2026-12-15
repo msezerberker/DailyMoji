@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.1
+- Refresh live Glance state immediately when settings change, with WorkManager fallback.
+- Highlight selected navigation tab and keep it visible in the horizontal menu.
+
 ## 0.4.0
 - JSON backup and restore with validation and confirmation.
 - Widget font, opacity and content visibility preferences.

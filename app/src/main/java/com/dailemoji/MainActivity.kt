@@ -8,10 +8,25 @@ import android.graphics.drawable.GradientDrawable
 import android.view.Gravity
 import android.widget.*
 import androidx.work.OneTimeWorkRequestBuilder
+import androidx.work.ExistingWorkPolicy
+import androidx.glance.appwidget.updateAll
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.cancel
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import androidx.work.WorkManager
 
 class MainActivity : Activity() {
     private var page = 0
+    private val widgetScope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
+    private val widgetRefreshLock = Mutex()
+    override fun onDestroy() {
+        widgetScope.cancel()
+        super.onDestroy()
+    }
     private fun shareText(e: Emoji) = e.symbol+" "+e.title(english)+"\n"+e.description(english)+"\n"+e.usage(english)
     private fun copyEmoji(e: Emoji) {
         (getSystemService(CLIPBOARD_SERVICE) as android.content.ClipboardManager).setPrimaryClip(android.content.ClipData.newPlainText("DailyMoji",shareText(e)))
@@ -109,7 +124,20 @@ class MainActivity : Activity() {
     private fun tr(t: String, e: String) = if (english) e else t
     private fun dp(value: Int) = (value * resources.displayMetrics.density + 0.5f).toInt()
     private fun refreshWidget() {
-        WorkManager.getInstance(this).enqueue(OneTimeWorkRequestBuilder<DailyEmojiWorker>().build())
+        val context = applicationContext
+        widgetScope.launch {
+            widgetRefreshLock.withLock {
+                try {
+                    WidgetPreferences.publish(context)
+                    DailyMojiWidget().updateAll(context)
+                } catch (e: kotlinx.coroutines.CancellationException) {
+                    throw e
+                } catch (e: Exception) {
+                    WorkManager.getInstance(context).enqueueUniqueWork("daily-moji-settings-refresh",
+                        ExistingWorkPolicy.REPLACE, OneTimeWorkRequestBuilder<DailyEmojiWorker>().build())
+                }
+            }
+        }
     }
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -149,9 +177,29 @@ class MainActivity : Activity() {
         root.addView(label(tr("Her gün yeni bir anlam", "One day. One emoji. One meaning."), 14f, p.muted))
         val nav = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
         listOf(tr("Bugün","Today"),tr("Geçmiş","History"),tr("Favori","Favorites"),tr("Ayarlar","Settings"),tr("Ara","Search"),tr("Öğren","Learn")).forEachIndexed { index, title ->
-            nav.addView(button(title) { page=index; render() }, LinearLayout.LayoutParams(dp(88),dp(48)).apply { setMargins(dp(2),dp(8),dp(2),dp(8)) })
+            val active = page == index
+            val tab = button(title) { if(page != index) { page=index; render() } }.apply {
+                isSelected = active
+                textSize = 13f
+                setPadding(dp(6),0,dp(6),0)
+                setTextColor((if(active) p.accent else p.muted).toInt())
+                setTypeface(null, if(active) Typeface.BOLD else Typeface.NORMAL)
+                val shape = bg(if(active) p.surface else p.bg, 14).apply {
+                    if(active) setStroke(dp(2),p.accent.toInt())
+                }
+                background = android.graphics.drawable.RippleDrawable(
+                    android.content.res.ColorStateList.valueOf((p.accent.toInt() and 0x00FFFFFF) or 0x33000000),
+                    shape, null)
+            }
+            nav.addView(tab, LinearLayout.LayoutParams(dp(88),dp(48)).apply { setMargins(dp(2),dp(8),dp(2),dp(8)) })
         }
-        root.addView(HorizontalScrollView(this).apply { isHorizontalScrollBarEnabled=false; addView(nav) })
+        root.addView(HorizontalScrollView(this).apply {
+            isHorizontalScrollBarEnabled=false
+            addView(nav)
+            post {
+                nav.getChildAt(page)?.let { tab -> smoothScrollTo((tab.left + tab.width/2 - width/2).coerceAtLeast(0),0) }
+            }
+        })
         val scroll = ScrollView(this)
         val body = LinearLayout(this).apply { orientation=LinearLayout.VERTICAL }
         scroll.addView(body)
