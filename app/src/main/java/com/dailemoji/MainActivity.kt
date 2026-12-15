@@ -12,6 +12,56 @@ import androidx.work.WorkManager
 
 class MainActivity : Activity() {
     private var page = 0
+    private fun shareText(e: Emoji) = e.symbol+" "+e.title(english)+"\n"+e.description(english)+"\n"+e.usage(english)
+    private fun copyEmoji(e: Emoji) {
+        (getSystemService(CLIPBOARD_SERVICE) as android.content.ClipboardManager).setPrimaryClip(android.content.ClipData.newPlainText("DailyMoji",shareText(e)))
+        Toast.makeText(this,tr("Kopyalandı","Copied"),Toast.LENGTH_SHORT).show()
+    }
+    private fun shareEmoji(e: Emoji) {
+        startActivity(android.content.Intent.createChooser(android.content.Intent(android.content.Intent.ACTION_SEND).apply {
+            type="text/plain"; putExtra(android.content.Intent.EXTRA_TEXT,shareText(e))
+        },null))
+    }
+    private fun backupPicker(export: Boolean) {
+        val intent=android.content.Intent(if(export) android.content.Intent.ACTION_CREATE_DOCUMENT else android.content.Intent.ACTION_OPEN_DOCUMENT)
+        intent.addCategory(android.content.Intent.CATEGORY_OPENABLE)
+        intent.type=if(export) "application/json" else "*/*"
+        if(export) intent.putExtra(android.content.Intent.EXTRA_TITLE,"DailyMoji-backup.json")
+        startActivityForResult(intent,if(export) 101 else 102)
+    }
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: android.content.Intent?) {
+        super.onActivityResult(requestCode,resultCode,data)
+        if(resultCode!=RESULT_OK || requestCode !in 101..102) return
+        val uri=data?.data ?: return
+        try {
+            if(requestCode==101) {
+                val out=contentResolver.openOutputStream(uri,"wt") ?: error("No output")
+                out.bufferedWriter().use { it.write(Backup.export(this)) }
+                Toast.makeText(this,tr("Yedek kaydedildi","Backup saved"),Toast.LENGTH_SHORT).show()
+            } else {
+                val input=contentResolver.openInputStream(uri) ?: error("No input")
+                val bytes=input.use { stream ->
+                    val out=java.io.ByteArrayOutputStream()
+                    val buffer=ByteArray(8192)
+                    while(true) {
+                        val n=stream.read(buffer)
+                        if(n<0) break
+                        require(out.size()+n<=2_000_000)
+                        out.write(buffer,0,n)
+                    }
+                    out.toByteArray()
+                }
+                android.app.AlertDialog.Builder(this).setTitle(tr("Yedeği geri yükle","Restore backup"))
+                    .setMessage(tr("Mevcut geçmiş, favoriler ve ayarlar değiştirilecek.","Current history, favorites and settings will be replaced."))
+                    .setNegativeButton(tr("İptal","Cancel"),null)
+                    .setPositiveButton(tr("Geri yükle","Restore")) { _,_ ->
+                        try { Backup.restore(this,bytes.toString(Charsets.UTF_8)); refreshWidget(); render()
+                            Toast.makeText(this,tr("Yedek geri yüklendi","Backup restored"),Toast.LENGTH_SHORT).show()
+                        } catch(e: Exception) { Toast.makeText(this,tr("Geçersiz yedek","Invalid backup"),Toast.LENGTH_LONG).show() }
+                    }.show()
+            }
+        } catch(e: Exception) { Toast.makeText(this,tr("Dosya işlemi başarısız","File operation failed"),Toast.LENGTH_LONG).show() }
+    }
     private var libraryCategory = ""
     private var query = ""
     private fun categoryName(value: String): String = if (english) value.ifEmpty { "All" } else when(value) {
@@ -98,10 +148,10 @@ class MainActivity : Activity() {
         root.addView(label("DailyMoji", 30f, p.ink, true))
         root.addView(label(tr("Her gün yeni bir anlam", "One day. One emoji. One meaning."), 14f, p.muted))
         val nav = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
-        listOf(tr("Bugün","Today"),tr("Geçmiş","History"),tr("Favori","Favorites"),tr("Ayarlar","Settings"),tr("Ara","Search")).forEachIndexed { index, title ->
-            nav.addView(button(title) { page=index; render() }, LinearLayout.LayoutParams(0,dp(48),1f).apply { setMargins(dp(2),dp(8),dp(2),dp(8)) })
+        listOf(tr("Bugün","Today"),tr("Geçmiş","History"),tr("Favori","Favorites"),tr("Ayarlar","Settings"),tr("Ara","Search"),tr("Öğren","Learn")).forEachIndexed { index, title ->
+            nav.addView(button(title) { page=index; render() }, LinearLayout.LayoutParams(dp(88),dp(48)).apply { setMargins(dp(2),dp(8),dp(2),dp(8)) })
         }
-        root.addView(nav)
+        root.addView(HorizontalScrollView(this).apply { isHorizontalScrollBarEnabled=false; addView(nav) })
         val scroll = ScrollView(this)
         val body = LinearLayout(this).apply { orientation=LinearLayout.VERTICAL }
         scroll.addView(body)
@@ -115,6 +165,8 @@ class MainActivity : Activity() {
             card.addView(label(emoji.description(english),16f))
             card.addView(label(emoji.usage(english),15f,p.muted))
             if(!emoji.curated) card.addView(label(tr("Otomatik örnek • CLDR", "Generated example • CLDR"),11f,p.muted))
+            card.addView(button(tr("Kopyala","Copy")) { copyEmoji(emoji) })
+            card.addView(button(tr("Paylaş","Share")) { shareEmoji(emoji) })
             val saved=emoji.symbol in Preferences.favorites(this)
             card.addView(button(if(saved) tr("★ Favoriden çıkar","★ Remove favorite") else tr("☆ Favoriye ekle","☆ Add favorite")) {
                 Preferences.toggleFavorite(this,emoji.symbol); render()
@@ -131,6 +183,33 @@ class MainActivity : Activity() {
                 val favorites=Preferences.favorites(this)
                 if(favorites.isEmpty()) body.addView(label(tr("Henüz favori yok.","No favorites yet."),16f,p.muted))
                 EmojiRepository.all(this).filter { it.symbol in favorites }.forEach { card(it) }
+            }
+            5 -> {
+                val day=DailyRules.day(java.time.LocalDateTime.now(),Preferences.hour(this)).toString()
+                val scores=Preferences.quizResults(this)
+                val total=scores.size
+                val correct=scores.values.count { it }
+                body.addView(label(tr("Günlük mini test","Daily quiz"),24f,p.ink,true))
+                body.addView(label(tr("Doğru: ","Correct: ")+correct+" / "+total,18f,p.accent))
+                if(day in scores) {
+                    body.addView(label(if(scores[day]==true) tr("Bugünün testi doğru tamamlandı!","Today's quiz: correct!") else tr("Bugünün testi tamamlandı. Yarın tekrar dene.","Today's quiz is complete. Try again tomorrow."),18f))
+                    body.addView(label(current.symbol+" "+current.title(english),26f,p.ink,true))
+                    body.addView(label(current.description(english),16f))
+                } else {
+                    val random=kotlin.random.Random(day.hashCode())
+                    val pool=EmojiRepository.all(this).filter { it.symbol!=current.symbol && it.title(english)!=current.title(english) }.distinctBy { it.title(english) }
+                    val choices=(pool.shuffled(random).take(3)+current).shuffled(random)
+                    body.addView(label(current.symbol,64f))
+                    body.addView(label(tr("Bu emojinin adı nedir?","What is this emoji called?"),20f))
+                    choices.forEach { choice ->
+                        body.addView(button(choice.title(english)) {
+                            val ok=choice.symbol==current.symbol
+                            Preferences.recordQuiz(this,day,ok)
+                            Toast.makeText(this,if(ok) tr("Doğru!","Correct!") else tr("Doğru cevap: ","Correct answer: ")+current.title(english),Toast.LENGTH_LONG).show()
+                            render()
+                        })
+                    }
+                }
             }
             4 -> {
                 val catalog = EmojiRepository.all(this)
@@ -164,6 +243,7 @@ class MainActivity : Activity() {
                     android.app.AlertDialog.Builder(this).setTitle(e.symbol+" "+e.title(english))
                         .setMessage(e.description(english)+"\n\n"+e.usage(english)+(if(e.curated) "" else tr("\n\nOtomatik örnek","\n\nGenerated example")))
                         .setPositiveButton(tr("Favori değiştir","Toggle favorite")) { _,_ -> Preferences.toggleFavorite(this,e.symbol) }
+                        .setNeutralButton(tr("Paylaş","Share")) { _,_ -> shareEmoji(e) }
                         .setNegativeButton(tr("Kapat","Close"),null).show()
                 }
                 spinner.onItemSelectedListener = object : android.widget.AdapterView.OnItemSelectedListener {
@@ -199,6 +279,30 @@ class MainActivity : Activity() {
                         .setItems(hours.toTypedArray()) { _,i -> Preferences.setHour(this,i); refreshWidget(); render() }.show()
                 })
                 body.addView(label(tr("Android pil yönetimi güncellemeyi geciktirebilir.","Android battery management may delay refreshes."),12f,p.muted))
+                body.addView(label(tr("Widget görünümü","Widget appearance"),20f,p.ink,true))
+                fun range(key: String, title: String, min: Int, max: Int, value: Int) {
+                    val text=label(title+": "+value+"%",14f,p.muted)
+                    body.addView(text)
+                    body.addView(SeekBar(this).apply {
+                        this.max=max-min; progress=value-min
+                        setOnSeekBarChangeListener(object: SeekBar.OnSeekBarChangeListener {
+                            override fun onProgressChanged(bar: SeekBar?, progress: Int, fromUser: Boolean) { text.text=title+": "+(progress+min)+"%" }
+                            override fun onStartTrackingTouch(bar: SeekBar?) {}
+                            override fun onStopTrackingTouch(bar: SeekBar?) { Preferences.setInt(this@MainActivity,key,progress+min); refreshWidget() }
+                        })
+                    })
+                }
+                range("fontPercent",tr("Yazı boyutu","Font size"),85,125,Preferences.fontPercent(this))
+                range("opacity",tr("Opaklık","Opacity"),0,100,Preferences.opacity(this))
+                listOf(Triple("showMeaning",tr("Anlam","Meaning"),Preferences.showMeaning(this)),
+                    Triple("showExample",tr("Örnek","Example"),Preferences.showExample(this)),
+                    Triple("showSecondary",tr("İkinci dilde isim","Secondary name"),Preferences.showSecondary(this))).forEach { (key,title,enabled) ->
+                    body.addView(Switch(this).apply { text=title; setTextColor(p.ink.toInt()); isChecked=enabled
+                        setOnCheckedChangeListener { _, checked -> Preferences.setBool(this@MainActivity,key,checked); refreshWidget() } })
+                }
+                body.addView(label(tr("Yedekleme","Backup"),20f,p.ink,true))
+                body.addView(button(tr("JSON dışa aktar","Export JSON")) { backupPicker(true) })
+                body.addView(button(tr("JSON geri yükle","Restore JSON")) { backupPicker(false) })
                 body.addView(button(tr("Güncellemeleri kontrol et","Check for updates")) { checkUpdates(true) })
                 body.addView(label("Unicode CLDR • unicode.org",13f,p.muted))
             }
