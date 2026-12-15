@@ -41,7 +41,7 @@ jobs:
       - name: Generate bilingual emoji catalog
         run: python3 tools/generate_emojis.py
       - name: Build debug APK
-        run: gradle :app:assembleDebug --stacktrace
+        run: gradle :app:assembleDebug --stacktrace -PdailyMojiBuildNumber="$GITHUB_RUN_NUMBER"
       - name: Sign APK with persistent release key
         env:
           KEYSTORE_B64: ${{ secrets.DAILYMOJI_KEYSTORE_B64 }}
@@ -67,7 +67,7 @@ jobs:
             echo "No persistent signature; release skipped."
             exit 0
           fi
-          gh release create "build-$GITHUB_RUN_NUMBER" "$RUNNER_TEMP/DailyMoji.apk" --target master --title "DailyMoji build $GITHUB_RUN_NUMBER" --notes "Automated Android APK. Signed with the project key." --prerelease
+          gh release create "build-$GITHUB_RUN_NUMBER" "$RUNNER_TEMP/DailyMoji.apk" --target "$(git rev-parse HEAD)" --title "DailyMoji build $GITHUB_RUN_NUMBER" --notes "Automated Android APK. Signed with the project key." --latest
 
       - uses: actions/upload-artifact@v4
         with:
