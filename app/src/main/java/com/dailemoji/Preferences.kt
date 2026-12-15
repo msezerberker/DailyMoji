@@ -3,7 +3,20 @@ package com.dailemoji
 import android.content.Context
 
 object Preferences {
-    private fun prefs(c: Context) = c.getSharedPreferences("daily_moji", Context.MODE_PRIVATE)
+    internal fun prefs(c: Context) = c.getSharedPreferences("daily_moji", Context.MODE_PRIVATE)
+    fun fontPercent(c: Context) = prefs(c).getInt("fontPercent",100).coerceIn(85,125)
+    fun opacity(c: Context) = prefs(c).getInt("opacity",100).coerceIn(0,100)
+    fun showMeaning(c: Context) = prefs(c).getBoolean("showMeaning",true)
+    fun showExample(c: Context) = prefs(c).getBoolean("showExample",true)
+    fun showSecondary(c: Context) = prefs(c).getBoolean("showSecondary",true)
+    fun setInt(c: Context, key: String, value: Int) { prefs(c).edit().putInt(key,value).apply() }
+    fun setBool(c: Context, key: String, value: Boolean) { prefs(c).edit().putBoolean(key,value).apply() }
+    fun quizResults(c: Context): Map<String,Boolean> = prefs(c).all.mapNotNull { (k,v) ->
+        if(k.startsWith("quiz:") && v is Boolean) k.removePrefix("quiz:") to v else null
+    }.toMap()
+    fun recordQuiz(c: Context, day: String, correct: Boolean) {
+        if(!prefs(c).contains("quiz:$day")) prefs(c).edit().putBoolean("quiz:$day",correct).apply()
+    }
     fun category(c: Context) = prefs(c).getString("category", "") ?: ""
     fun setCategory(c: Context, value: String) { prefs(c).edit().putString("category", value).apply() }
     fun hour(c: Context) = prefs(c).getInt("hour", 0)

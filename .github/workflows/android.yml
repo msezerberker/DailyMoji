@@ -40,6 +40,10 @@ jobs:
           "$SDKMANAGER" --sdk_root="$SDK_ROOT" "platforms;android-35" "build-tools;35.0.0" "platform-tools"
       - name: Generate bilingual emoji catalog
         run: python3 tools/generate_emojis.py
+      - name: Validate emoji catalog
+        run: python3 tools/test_catalog.py
+      - name: Run unit tests
+        run: gradle :app:testDebugUnitTest --stacktrace
       - name: Build debug APK
         run: gradle :app:assembleDebug --stacktrace -PdailyMojiBuildNumber="$GITHUB_RUN_NUMBER"
       - name: Sign APK with persistent release key

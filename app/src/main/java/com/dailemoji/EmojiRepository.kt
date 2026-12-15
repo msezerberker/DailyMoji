@@ -25,16 +25,15 @@ object EmojiRepository {
             }.also { cache = it }
         }
     }
-    @Synchronized fun today(context: Context, date: LocalDate = LocalDateTime.now().minusHours(Preferences.hour(context).toLong()).toLocalDate()): Emoji {
+    @Synchronized fun today(context: Context, date: LocalDate = DailyRules.day(LocalDateTime.now(), Preferences.hour(context))): Emoji {
         val full = all(context)
         val category = Preferences.category(context)
         val catalog = full.filter { category.isEmpty() || it.category == category }.ifEmpty { full }
         val day = date.toString()
         val history = Preferences.history(context)
         history[day]?.let { symbol -> full.find { it.symbol == symbol }?.let { return it } }
-        val used = history.values.toSet()
-        val remaining = catalog.filterNot { it.symbol in used }.ifEmpty { catalog.filterNot { it.symbol == history.maxByOrNull { it.key }?.value }.ifEmpty { catalog } }
-        val emoji = remaining.random(Random(date.toEpochDay()))
+        val selected = DailyRules.choose(catalog.map { it.symbol }, history, date)
+        val emoji = catalog.first { it.symbol == selected }
         Preferences.remember(context, day, emoji.symbol)
         return emoji
     }
