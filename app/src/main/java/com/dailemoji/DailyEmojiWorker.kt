@@ -1,0 +1,18 @@
+package com.dailemoji
+import android.content.Context
+import androidx.glance.appwidget.updateAll
+import androidx.work.*
+import java.util.concurrent.TimeUnit
+
+class DailyEmojiWorker(context: Context, params: WorkerParameters) : CoroutineWorker(context, params) {
+    override suspend fun doWork(): Result {
+        DailyMojiWidget().updateAll(applicationContext)
+        return Result.success()
+    }
+    companion object {
+        fun schedule(context: Context) {
+            val request = PeriodicWorkRequestBuilder<DailyEmojiWorker>(1, TimeUnit.HOURS).build()
+            WorkManager.getInstance(context).enqueueUniquePeriodicWork("daily-moji-refresh", ExistingPeriodicWorkPolicy.KEEP, request)
+        }
+    }
+}
