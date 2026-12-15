@@ -1,0 +1,20 @@
+# Changelog
+
+## 0.4.0
+- JSON backup and restore with validation and confirmation.
+- Widget font, opacity and content visibility preferences.
+- Copy/share emoji cards and daily quiz with saved statistics.
+- Daily selection and date unit tests, catalog validation in CI.
+- Debounced library search and adapter reuse; skip widget refresh when no widgets exist.
+- Open-source contribution documentation.
+- Additional original bilingual examples; remaining generated entries still need review.
+
+## 0.3.0
+- Searchable categorized catalog, daily category and hour, widget launch, release checks, launcher icon.
+- CI version codes and optional persistent signing.
+
+## 0.2.0
+- 1,898 emoji catalog, five themes, bilingual UI, history and favorites.
+
+## 0.1.0
+- Daily widget and responsive layout.

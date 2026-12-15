@@ -225,21 +225,27 @@ class MainActivity : Activity() {
                 val list = ListView(this)
                 body.addView(list, LinearLayout.LayoutParams(-1, dp(380)))
                 var results = emptyList<Emoji>()
+                val adapter = object : ArrayAdapter<Emoji>(this, android.R.layout.simple_list_item_1, mutableListOf<Emoji>()) {
+                    override fun getView(position: Int, convertView: android.view.View?, parent: android.view.ViewGroup): android.view.View {
+                        val v = super.getView(position,convertView,parent) as TextView
+                        val e = getItem(position)!!
+                        v.text = e.symbol + "  " + e.title(english)
+                        v.setTextColor(p.ink.toInt())
+                        return v
+                    }
+                }
+                list.adapter = adapter
                 fun filter() {
                     results = catalog.filter { (libraryCategory.isEmpty() || it.category == libraryCategory) &&
                         listOf(it.symbol,it.name,it.englishName,it.meaning,it.meaningEn).any { value -> value.contains(query,true) } }
                     count.text = results.size.toString() + tr(" emoji"," emojis")
-                    list.adapter = object : ArrayAdapter<Emoji>(this, android.R.layout.simple_list_item_1, results) {
-                        override fun getView(position: Int, convertView: android.view.View?, parent: android.view.ViewGroup): android.view.View {
-                            val v = super.getView(position,convertView,parent) as TextView
-                            v.text = results[position].symbol + "  " + results[position].title(english)
-                            v.setTextColor(p.ink.toInt())
-                            return v
-                        }
-                    }
+                    adapter.setNotifyOnChange(false)
+                    adapter.clear()
+                    adapter.addAll(results)
+                    adapter.notifyDataSetChanged()
                 }
                 list.setOnItemClickListener { _,_,index,_ ->
-                    val e = results[index]
+                    val e = adapter.getItem(index) ?: return@setOnItemClickListener
                     android.app.AlertDialog.Builder(this).setTitle(e.symbol+" "+e.title(english))
                         .setMessage(e.description(english)+"\n\n"+e.usage(english)+(if(e.curated) "" else tr("\n\nOtomatik örnek","\n\nGenerated example")))
                         .setPositiveButton(tr("Favori değiştir","Toggle favorite")) { _,_ -> Preferences.toggleFavorite(this,e.symbol) }
@@ -250,9 +256,11 @@ class MainActivity : Activity() {
                     override fun onNothingSelected(parent: android.widget.AdapterView<*>?) {}
                     override fun onItemSelected(parent: android.widget.AdapterView<*>?, view: android.view.View?, position: Int, id: Long) { libraryCategory=categories[position]; filter() }
                 }
+                val searchHandler = android.os.Handler(android.os.Looper.getMainLooper())
+                val pendingFilter = Runnable { filter() }
                 search.addTextChangedListener(object : android.text.TextWatcher {
                     override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
-                    override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) { query=s.toString(); filter() }
+                    override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) { query=s.toString(); searchHandler.removeCallbacks(pendingFilter); searchHandler.postDelayed(pendingFilter,180) }
                     override fun afterTextChanged(s: android.text.Editable?) {}
                 })
                 filter()

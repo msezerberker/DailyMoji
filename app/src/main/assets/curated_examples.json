@@ -285,5 +285,425 @@
     "example": "Eski fotoğrafları buldum. 🥲",
     "meaningEn": "Bittersweet happiness.",
     "exampleEn": "Found our old photos. 🥲"
+  },
+  {
+    "emoji": "😀",
+    "meaning": "Neşe veya samimi selam.",
+    "example": "Günaydın, bugün görüşürüz! 😀",
+    "meaningEn": "Happiness or a friendly greeting.",
+    "exampleEn": "Morning, see you today! 😀"
+  },
+  {
+    "emoji": "😃",
+    "meaning": "Enerjik sevinç.",
+    "example": "Hafta sonu planımız hazır! 😃",
+    "meaningEn": "Energetic happiness.",
+    "exampleEn": "Our weekend plans are sorted! 😃"
+  },
+  {
+    "emoji": "😄",
+    "meaning": "İçten mutluluk.",
+    "example": "Bu habere çok sevindim. 😄",
+    "meaningEn": "Genuine happiness.",
+    "exampleEn": "I'm so happy to hear that. 😄"
+  },
+  {
+    "emoji": "😁",
+    "meaning": "Geniş gülümseme veya gurur.",
+    "example": "Sonunda ehliyetimi aldım! 😁",
+    "meaningEn": "A big grin or pride.",
+    "exampleEn": "I finally got my license! 😁"
+  },
+  {
+    "emoji": "😉",
+    "meaning": "Şaka, ima veya göz kırpma.",
+    "example": "Sana küçük bir sürprizim var. 😉",
+    "meaningEn": "A wink, joke or playful hint.",
+    "exampleEn": "I've got a little surprise for you. 😉"
+  },
+  {
+    "emoji": "😊",
+    "meaning": "Sıcaklık, memnuniyet veya mahcubiyet.",
+    "example": "Davetin için teşekkür ederim. 😊",
+    "meaningEn": "Warmth, pleasure or shyness.",
+    "exampleEn": "Thanks for inviting me. 😊"
+  },
+  {
+    "emoji": "😍",
+    "meaning": "Çok beğenme veya aşk.",
+    "example": "Bu manzaraya bayıldım! 😍",
+    "meaningEn": "Adoration or love.",
+    "exampleEn": "I'm in love with this view! 😍"
+  },
+  {
+    "emoji": "🥰",
+    "meaning": "Sevgi dolu mutluluk.",
+    "example": "Mesajın günümü güzelleştirdi. 🥰",
+    "meaningEn": "Affectionate happiness.",
+    "exampleEn": "Your message made my day. 🥰"
+  },
+  {
+    "emoji": "😘",
+    "meaning": "Öpücük veya sevgi.",
+    "example": "İyi geceler, görüşürüz. 😘",
+    "meaningEn": "A kiss or affection.",
+    "exampleEn": "Good night, see you soon. 😘"
+  },
+  {
+    "emoji": "😋",
+    "meaning": "Lezzetli yemek veya şakacı keyif.",
+    "example": "Tatlıdan bir dilim daha alırım. 😋",
+    "meaningEn": "Enjoying delicious food or playful delight.",
+    "exampleEn": "I'll have another slice of cake. 😋"
+  },
+  {
+    "emoji": "😜",
+    "meaning": "Şakacılık veya takılma.",
+    "example": "Son kurabiyeyi ben yedim. 😜",
+    "meaningEn": "Teasing or silliness.",
+    "exampleEn": "I ate the last cookie. 😜"
+  },
+  {
+    "emoji": "😇",
+    "meaning": "Masumiyet veya iyilik.",
+    "example": "Bu sefer bulaşıkları ben yıkadım. 😇",
+    "meaningEn": "Innocence or doing a good deed.",
+    "exampleEn": "I did the dishes this time. 😇"
+  },
+  {
+    "emoji": "😐",
+    "meaning": "Tepkisizlik veya kararsızlık.",
+    "example": "Ne diyeceğimi bilmiyorum. 😐",
+    "meaningEn": "A neutral reaction or uncertainty.",
+    "exampleEn": "I don't know what to say. 😐"
+  },
+  {
+    "emoji": "😑",
+    "meaning": "Bıkkınlık veya sabırsızlık.",
+    "example": "Aynı hatayı üçüncü kez yaptık. 😑",
+    "meaningEn": "Annoyance or impatience.",
+    "exampleEn": "That's the third time we've made that mistake. 😑"
+  },
+  {
+    "emoji": "😒",
+    "meaning": "Hoşnutsuzluk veya kuşku.",
+    "example": "Yine son anda iptal etti. 😒",
+    "meaningEn": "Displeasure or skepticism.",
+    "exampleEn": "They canceled at the last minute again. 😒"
+  },
+  {
+    "emoji": "🙄",
+    "meaning": "Göz devirme, sıkılma veya alay.",
+    "example": "Tabii, trafik hiç olmayacakmış. 🙄",
+    "meaningEn": "Eye-rolling, annoyance or sarcasm.",
+    "exampleEn": "Sure, there won't be any traffic. 🙄"
+  },
+  {
+    "emoji": "😔",
+    "meaning": "Üzüntü veya hayal kırıklığı.",
+    "example": "Bugün pek iyi geçmedi. 😔",
+    "meaningEn": "Sadness or disappointment.",
+    "exampleEn": "Today didn't go very well. 😔"
+  },
+  {
+    "emoji": "😢",
+    "meaning": "Üzüntü veya ağlamaklı olma.",
+    "example": "Keşke sen de gelebilseydin. 😢",
+    "meaningEn": "Sadness or being tearful.",
+    "exampleEn": "I wish you could have come too. 😢"
+  },
+  {
+    "emoji": "😡",
+    "meaning": "Öfke.",
+    "example": "Randevumu haber vermeden iptal etmişler. 😡",
+    "meaningEn": "Anger.",
+    "exampleEn": "They canceled my appointment without telling me. 😡"
+  },
+  {
+    "emoji": "🤬",
+    "meaning": "Çok güçlü öfke veya küfürü sansürleme.",
+    "example": "Bir saatlik çalışmam silindi! 🤬",
+    "meaningEn": "Intense anger or censored swearing.",
+    "exampleEn": "An hour of work just disappeared! 🤬"
+  },
+  {
+    "emoji": "😳",
+    "meaning": "Şaşkınlık veya utanma.",
+    "example": "Bütün toplantı boyunca mikrofonum açıkmış. 😳",
+    "meaningEn": "Surprise or embarrassment.",
+    "exampleEn": "My mic was on the entire meeting. 😳"
+  },
+  {
+    "emoji": "🥺",
+    "meaning": "Rica, hassasiyet veya duygulanma.",
+    "example": "Biraz daha kalamaz mısın? 🥺",
+    "meaningEn": "Pleading, vulnerability or tenderness.",
+    "exampleEn": "Can't you stay a little longer? 🥺"
+  },
+  {
+    "emoji": "🤗",
+    "meaning": "Sarılma veya sıcak destek.",
+    "example": "Seni çok özledim! 🤗",
+    "meaningEn": "A hug or warm support.",
+    "exampleEn": "I've missed you so much! 🤗"
+  },
+  {
+    "emoji": "🤨",
+    "meaning": "Şüphe veya sorgulama.",
+    "example": "Bu fiyat gerçekten doğru mu? 🤨",
+    "meaningEn": "Skepticism or questioning.",
+    "exampleEn": "Is that price really correct? 🤨"
+  },
+  {
+    "emoji": "🧐",
+    "meaning": "Dikkatli inceleme veya merak.",
+    "example": "Şu sözleşmeyi bir daha okuyayım. 🧐",
+    "meaningEn": "Close examination or curiosity.",
+    "exampleEn": "Let me read that contract again. 🧐"
+  },
+  {
+    "emoji": "🤓",
+    "meaning": "Bilgi merakı veya nerd mizahı.",
+    "example": "Bu konuyla ilgili üç makale okudum. 🤓",
+    "meaningEn": "Enthusiasm for knowledge or nerdy humor.",
+    "exampleEn": "I've read three papers about this. 🤓"
+  },
+  {
+    "emoji": "🥶",
+    "meaning": "Üşüme veya aşırı soğuk.",
+    "example": "Dışarı çıkarken montunu unutma. 🥶",
+    "meaningEn": "Feeling cold or freezing weather.",
+    "exampleEn": "Don't forget your coat outside. 🥶"
+  },
+  {
+    "emoji": "🥵",
+    "meaning": "Sıcaklama veya bunalmışlık.",
+    "example": "Klima olmadan çalışamıyorum. 🥵",
+    "meaningEn": "Feeling hot or overheated.",
+    "exampleEn": "I can't work without air conditioning. 🥵"
+  },
+  {
+    "emoji": "🤒",
+    "meaning": "Hastalık veya ateş.",
+    "example": "Bugün evde dinleneceğim. 🤒",
+    "meaningEn": "Illness or fever.",
+    "exampleEn": "I'm staying home to rest today. 🤒"
+  },
+  {
+    "emoji": "🤧",
+    "meaning": "Hapşırma veya nezle.",
+    "example": "Bahar alerjim yine başladı. 🤧",
+    "meaningEn": "Sneezing or a cold.",
+    "exampleEn": "My spring allergies are back. 🤧"
+  },
+  {
+    "emoji": "😵‍💫",
+    "meaning": "Baş dönmesi veya kafa karışıklığı.",
+    "example": "Bu tabloya bakmaktan başım döndü. 😵‍💫",
+    "meaningEn": "Dizziness or confusion.",
+    "exampleEn": "That spreadsheet made my head spin. 😵‍💫"
+  },
+  {
+    "emoji": "😮",
+    "meaning": "Şaşırma.",
+    "example": "Gerçekten bu kadar erken mi bitti? 😮",
+    "meaningEn": "Surprise.",
+    "exampleEn": "Did it really finish that early? 😮"
+  },
+  {
+    "emoji": "🤐",
+    "meaning": "Susma veya sır saklama.",
+    "example": "Sonucu kimseye söylemeyeceğim. 🤐",
+    "meaningEn": "Keeping quiet or a secret.",
+    "exampleEn": "I won't tell anyone the result. 🤐"
+  },
+  {
+    "emoji": "👏",
+    "meaning": "Alkış veya takdir.",
+    "example": "Sunum çok başarılıydı! 👏",
+    "meaningEn": "Applause or appreciation.",
+    "exampleEn": "That presentation was excellent! 👏"
+  },
+  {
+    "emoji": "🙌",
+    "meaning": "Kutlama veya coşku.",
+    "example": "Hafta sonunda iş yok! 🙌",
+    "meaningEn": "Celebration or enthusiasm.",
+    "exampleEn": "No work this weekend! 🙌"
+  },
+  {
+    "emoji": "🤞",
+    "meaning": "Şans dileme veya umut.",
+    "example": "Mülakat iyi geçsin. 🤞",
+    "meaningEn": "Hoping for luck.",
+    "exampleEn": "Hope the interview goes well. 🤞"
+  },
+  {
+    "emoji": "✌️",
+    "meaning": "Barış veya samimi vedalaşma.",
+    "example": "Yarın görüşürüz! ✌️",
+    "meaningEn": "Peace or a casual goodbye.",
+    "exampleEn": "See you tomorrow! ✌️"
+  },
+  {
+    "emoji": "👋",
+    "meaning": "Selamlaşma veya vedalaşma.",
+    "example": "Herkese merhaba! 👋",
+    "meaningEn": "Greeting or saying goodbye.",
+    "exampleEn": "Hi everyone! 👋"
+  },
+  {
+    "emoji": "👌",
+    "meaning": "Her şey yolunda veya onay.",
+    "example": "Dosyayı kontrol ettim, tamam. 👌",
+    "meaningEn": "Everything is fine or approval.",
+    "exampleEn": "I've checked the file, all good. 👌"
+  },
+  {
+    "emoji": "💔",
+    "meaning": "Kalp kırıklığı veya üzüntü.",
+    "example": "Çok sevdiğim diziyi bitirdim. 💔",
+    "meaningEn": "Heartbreak or sadness.",
+    "exampleEn": "My favorite series is over. 💔"
+  },
+  {
+    "emoji": "💙",
+    "meaning": "Sevgi, destek veya maviyle ilişkili aidiyet.",
+    "example": "Her zaman yanındayım. 💙",
+    "meaningEn": "Affection, support or association with blue.",
+    "exampleEn": "I'm always here for you. 💙"
+  },
+  {
+    "emoji": "💚",
+    "meaning": "Sevgi, doğa veya yeşil temalar.",
+    "example": "Bugün ormanda yürüyüş yaptık. 💚",
+    "meaningEn": "Affection, nature or green themes.",
+    "exampleEn": "We went for a forest walk today. 💚"
+  },
+  {
+    "emoji": "💜",
+    "meaning": "Sevgi veya morla ilişkili aidiyet.",
+    "example": "Bu renk tam sana göre. 💜",
+    "meaningEn": "Affection or association with purple.",
+    "exampleEn": "That color is so you. 💜"
+  },
+  {
+    "emoji": "💛",
+    "meaning": "Arkadaşça sevgi veya sıcaklık.",
+    "example": "Dostluğun benim için çok değerli. 💛",
+    "meaningEn": "Friendly affection or warmth.",
+    "exampleEn": "Your friendship means a lot to me. 💛"
+  },
+  {
+    "emoji": "🌞",
+    "meaning": "Güneşli hava veya olumlu enerji.",
+    "example": "Bugün sahile gidelim! 🌞",
+    "meaningEn": "Sunshine or positive energy.",
+    "exampleEn": "Let's head to the beach today! 🌞"
+  },
+  {
+    "emoji": "🌧️",
+    "meaning": "Yağmur veya hüzünlü hava.",
+    "example": "Şemsiyeni yanına al. 🌧️",
+    "meaningEn": "Rain or gloomy weather.",
+    "exampleEn": "Take your umbrella with you. 🌧️"
+  },
+  {
+    "emoji": "🐈",
+    "meaning": "Kedi veya evcil hayvan sohbeti.",
+    "example": "Kedim bütün gün uyudu. 🐈",
+    "meaningEn": "A cat or pet-related chat.",
+    "exampleEn": "My cat slept all day. 🐈"
+  },
+  {
+    "emoji": "🐕",
+    "meaning": "Köpek veya evcil hayvan sohbeti.",
+    "example": "Köpeği yürüyüşe çıkardım. 🐕",
+    "meaningEn": "A dog or pet-related chat.",
+    "exampleEn": "I took the dog for a walk. 🐕"
+  },
+  {
+    "emoji": "🍔",
+    "meaning": "Hamburger veya yemek planı.",
+    "example": "Öğle arasında burger yiyelim. 🍔",
+    "meaningEn": "A burger or meal plans.",
+    "exampleEn": "Let's grab burgers at lunch. 🍔"
+  },
+  {
+    "emoji": "🎂",
+    "meaning": "Doğum günü veya pasta.",
+    "example": "Pastayı ben getiriyorum. 🎂",
+    "meaningEn": "Birthday or cake.",
+    "exampleEn": "I'll bring the cake. 🎂"
+  },
+  {
+    "emoji": "🎁",
+    "meaning": "Hediye veya sürpriz.",
+    "example": "Sana bir şey aldım! 🎁",
+    "meaningEn": "A gift or surprise.",
+    "exampleEn": "I got you something! 🎁"
+  },
+  {
+    "emoji": "🎮",
+    "meaning": "Video oyunu veya oyun planı.",
+    "example": "Akşam birlikte oynayalım mı? 🎮",
+    "meaningEn": "Video games or gaming plans.",
+    "exampleEn": "Want to play together tonight? 🎮"
+  },
+  {
+    "emoji": "🎧",
+    "meaning": "Müzik dinleme veya kulaklık.",
+    "example": "Yeni albümü dinliyorum. 🎧",
+    "meaningEn": "Listening to music or headphones.",
+    "exampleEn": "I'm listening to the new album. 🎧"
+  },
+  {
+    "emoji": "📚",
+    "meaning": "Kitaplar veya ders çalışma.",
+    "example": "Sınava çalışmaya başladım. 📚",
+    "meaningEn": "Books or studying.",
+    "exampleEn": "I've started studying for the exam. 📚"
+  },
+  {
+    "emoji": "💻",
+    "meaning": "Bilgisayar veya çalışma.",
+    "example": "Bugün evden çalışıyorum. 💻",
+    "meaningEn": "A computer or work.",
+    "exampleEn": "I'm working from home today. 💻"
+  },
+  {
+    "emoji": "🚗",
+    "meaning": "Araba veya yolculuk.",
+    "example": "Yola çıktım, birazdan oradayım. 🚗",
+    "meaningEn": "A car or road trip.",
+    "exampleEn": "I'm on my way, see you soon. 🚗"
+  },
+  {
+    "emoji": "✈️",
+    "meaning": "Uçuş veya seyahat.",
+    "example": "Yarın sabah uçuyoruz. ✈️",
+    "meaningEn": "Flying or travel.",
+    "exampleEn": "We're flying tomorrow morning. ✈️"
+  },
+  {
+    "emoji": "🏖️",
+    "meaning": "Plaj veya tatil.",
+    "example": "Hafta sonu denize kaçalım. 🏖️",
+    "meaningEn": "Beach or vacation.",
+    "exampleEn": "Let's escape to the beach this weekend. 🏖️"
+  },
+  {
+    "emoji": "✅",
+    "meaning": "Tamamlandı veya doğrulandı.",
+    "example": "Tüm testler geçti. ✅",
+    "meaningEn": "Completion or confirmation.",
+    "exampleEn": "All tests passed. ✅"
+  },
+  {
+    "emoji": "❌",
+    "meaning": "Yanlış, iptal veya reddetme.",
+    "example": "Bugünkü toplantı iptal. ❌",
+    "meaningEn": "Wrong, canceled or rejected.",
+    "exampleEn": "Today's meeting is canceled. ❌"
   }
 ]
