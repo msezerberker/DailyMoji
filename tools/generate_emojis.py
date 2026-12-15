@@ -29,11 +29,17 @@ def main():
     en, en_kw = annotations("en")
     tr, tr_kw = annotations("tr")
     curated = json.loads((ASSETS / "emojis.json").read_text(encoding="utf-8"))
-    by_symbol = {e["emoji"].replace("\ufe0f", ""): e for e in curated}
+    curated += json.loads((ASSETS / "curated_examples.json").read_text(encoding="utf-8"))
+    by_symbol = {}
+    for e in curated:
+        by_symbol.setdefault(e["emoji"].replace("\ufe0f", ""), {}).update(e)
     test = download("https://unicode.org/Public/emoji/15.1/emoji-test.txt").decode("utf-8")
     result = []
     seen = set()
+    group = 'Other'
     for line in test.splitlines():
+        if line.startswith('# group:'):
+            group = line.split(':', 1)[1].strip()
         if ";" not in line or line.startswith("#"):
             continue
         codes, rest = line.split(";", 1)
@@ -49,7 +55,7 @@ def main():
             continue
         seen.add(key)
         item = {
-            "emoji": symbol, "name": tr[key], "englishName": en[key],
+            "emoji": symbol, "name": tr[key], "englishName": en[key], "category": group,
             "meaning": "Anahtar sözcükler: " + tr_kw.get(key, tr[key]).replace(" | ", ", "),
             "meaningEn": "Keywords: " + en_kw.get(key, en[key]).replace(" | ", ", "),
             "example": f"Bugünün teması: {tr[key]} {symbol}",
@@ -58,7 +64,7 @@ def main():
         }
         if key in by_symbol:
             item.update(by_symbol[key])
-            item["generated"] = False
+            item["generated"] = not all(k in by_symbol[key] for k in ("meaningEn", "exampleEn"))
         result.append(item)
     assert len(result) >= 1000, f"Only {len(result)} bilingual entries"
     (ASSETS / "catalog.json").write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")

@@ -11,8 +11,8 @@ class DailyEmojiWorker(context: Context, params: WorkerParameters) : CoroutineWo
     }
     companion object {
         fun schedule(context: Context) {
-            val request = PeriodicWorkRequestBuilder<DailyEmojiWorker>(1, TimeUnit.HOURS).build()
-            WorkManager.getInstance(context).enqueueUniquePeriodicWork("daily-moji-refresh", ExistingPeriodicWorkPolicy.KEEP, request)
+            val request = PeriodicWorkRequestBuilder<DailyEmojiWorker>(15, TimeUnit.MINUTES).build()
+            WorkManager.getInstance(context).enqueueUniquePeriodicWork("daily-moji-refresh", ExistingPeriodicWorkPolicy.UPDATE, request)
         }
     }
 }

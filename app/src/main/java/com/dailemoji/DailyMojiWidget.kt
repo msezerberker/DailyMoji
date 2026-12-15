@@ -9,6 +9,8 @@ import androidx.glance.GlanceId
 import androidx.glance.GlanceModifier
 import androidx.glance.LocalSize
 import androidx.glance.background
+import androidx.glance.action.clickable
+import androidx.glance.appwidget.action.actionStartActivity
 import androidx.glance.appwidget.GlanceAppWidget
 import androidx.glance.appwidget.GlanceAppWidgetReceiver
 import androidx.glance.appwidget.SizeMode
@@ -39,7 +41,7 @@ private fun EmojiCard(emoji: Emoji, english: Boolean, colors: Palette) {
     val expanded = size.height >= 210.dp && !narrow
     Column(
         modifier = GlanceModifier.fillMaxSize().background(Color(colors.bg))
-            .cornerRadius(24.dp).padding(if (short) 10.dp else 14.dp),
+            .cornerRadius(24.dp).clickable(actionStartActivity<MainActivity>()).padding(if (short) 10.dp else 14.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Text(if (english) "DAILYMOJI  •  TODAY" else "DAILYMOJI  •  BUGÜN", style = TextStyle(color = accent, fontSize = 10.sp, fontWeight = FontWeight.Bold), maxLines = 1)

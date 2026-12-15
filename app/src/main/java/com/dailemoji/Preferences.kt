@@ -4,6 +4,10 @@ import android.content.Context
 
 object Preferences {
     private fun prefs(c: Context) = c.getSharedPreferences("daily_moji", Context.MODE_PRIVATE)
+    fun category(c: Context) = prefs(c).getString("category", "") ?: ""
+    fun setCategory(c: Context, value: String) { prefs(c).edit().putString("category", value).apply() }
+    fun hour(c: Context) = prefs(c).getInt("hour", 0)
+    fun setHour(c: Context, value: Int) { prefs(c).edit().putInt("hour", value).apply() }
     fun english(c: Context) = prefs(c).getBoolean("english", false)
     fun setEnglish(c: Context, value: Boolean) { prefs(c).edit().putBoolean("english", value).apply() }
     fun theme(c: Context) = prefs(c).getString("theme", "dark") ?: "dark"
