@@ -9,7 +9,7 @@ android {
         applicationId = "com.dailemoji"
         minSdk = 26
         targetSdk = 35
-        versionCode = 3
+        versionCode = providers.gradleProperty("dailyMojiBuildNumber").orNull?.toInt() ?: 3
         versionName = "0.3.0"
     }
     compileOptions { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 }
