@@ -10,6 +10,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: refs/heads/master
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Show checked out revision
+        run: git log -1 --oneline
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
