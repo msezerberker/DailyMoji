@@ -9,13 +9,16 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: refs/heads/master
-          fetch-depth: 1
-          persist-credentials: false
-      - name: Show checked out revision
-        run: git log -1 --oneline
+      - name: Checkout SHA-256 repository
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git init --object-format=sha256 .
+          git remote add origin "${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}.git"
+          git -c http.extraHeader="Authorization: Basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)" fetch --depth=1 origin "refs/heads/master"
+          git checkout --detach FETCH_HEAD
+          git log -1 --oneline
+          git rev-parse --show-object-format
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
