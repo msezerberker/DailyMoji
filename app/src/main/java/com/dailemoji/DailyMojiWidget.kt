@@ -28,12 +28,14 @@ class DailyMojiWidget : GlanceAppWidget() {
     override val sizeMode = SizeMode.Exact
     override val stateDefinition = PreferencesGlanceStateDefinition
     override suspend fun provideGlance(context: Context, id: GlanceId) {
+        val widgetId = androidx.glance.appwidget.GlanceAppWidgetManager(context).getAppWidgetId(id)
         provideContent {
             val state = currentState<GlancePreferences>()
             val local = LocalContext.current
-            val emoji = EmojiRepository.today(local)
-            val english = state[WidgetPreferences.english] ?: Preferences.english(local)
-            val colors = palette(state[WidgetPreferences.theme] ?: Preferences.theme(local))
+            val config = WidgetOverrides.get(local,widgetId)
+            val emoji = EmojiRepository.forCategory(local,state[WidgetPreferences.category] ?: config.category)
+            val english = state[WidgetPreferences.english] ?: config.english
+            val colors = palette(state[WidgetPreferences.theme] ?: config.theme)
             val font = (state[WidgetPreferences.font] ?: Preferences.fontPercent(local)) / 100f
             val opacity = state[WidgetPreferences.opacity] ?: Preferences.opacity(local)
             val meaning = state[WidgetPreferences.meaning] ?: Preferences.showMeaning(local)

@@ -25,6 +25,13 @@ object EmojiRepository {
             }.also { cache = it }
         }
     }
+    fun forCategory(context: Context, category: String, date: LocalDate = DailyRules.day(LocalDateTime.now(),Preferences.hour(context))): Emoji {
+        val current=today(context,date)
+        if(category.isEmpty() || current.category==category) return current
+        val pool=all(context).filter { it.category==category }
+        if(pool.isEmpty()) return current
+        return pool[ Math.floorMod(date.toEpochDay(),pool.size.toLong()).toInt() ]
+    }
     @Synchronized fun today(context: Context, date: LocalDate = DailyRules.day(LocalDateTime.now(), Preferences.hour(context))): Emoji {
         val full = all(context)
         val category = Preferences.category(context)

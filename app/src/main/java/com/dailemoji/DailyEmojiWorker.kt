@@ -11,6 +11,7 @@ class DailyEmojiWorker(context: Context, params: WorkerParameters) : CoroutineWo
             WidgetPreferences.publish(applicationContext)
             DailyMojiWidget().updateAll(applicationContext)
         }
+        DailyNotification.sendIfDue(applicationContext)
         return Result.success()
     }
     companion object {

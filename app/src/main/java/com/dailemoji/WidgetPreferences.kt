@@ -10,6 +10,7 @@ import kotlinx.coroutines.sync.withLock
 object WidgetPreferences {
     private val lock = Mutex()
     val english = booleanPreferencesKey("english")
+    val category = stringPreferencesKey("category")
     val theme = stringPreferencesKey("theme")
     val font = intPreferencesKey("font")
     val opacity = intPreferencesKey("opacity")
@@ -21,9 +22,11 @@ object WidgetPreferences {
     suspend fun publish(context: Context) = lock.withLock {
         val ids = GlanceAppWidgetManager(context).getGlanceIds(DailyMojiWidget::class.java)
         for (id in ids) {
+            val config = WidgetOverrides.get(context,GlanceAppWidgetManager(context).getAppWidgetId(id))
             updateAppWidgetState(context,id) { state ->
-                state[english] = Preferences.english(context)
-                state[theme] = Preferences.theme(context)
+                state[english] = config.english
+                state[category] = config.category
+                state[theme] = config.theme
                 state[font] = Preferences.fontPercent(context)
                 state[opacity] = Preferences.opacity(context)
                 state[meaning] = Preferences.showMeaning(context)
