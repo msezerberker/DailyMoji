@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.5.1
+- Widget sparkle button launches an emoji rain screen using that widget's current emoji.
+- Initial automatic burst and continuous emission while holding the animation screen, with random directions and sizes.
+- Animation stops when leaving the activity; no overlay permission required.
+
 ## 0.5.0
 - Material 3 Compose screens and live settings preview.
 - Individual widget theme, language and category overrides.
