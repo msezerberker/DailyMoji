@@ -61,22 +61,22 @@ private fun EmojiCard(emoji: Emoji, english: Boolean, colors: Palette, font: Flo
     val narrow = size.width < 220.dp || look.layout == "vertical"
     val short = size.height < 130.dp
     val expanded = size.height >= 210.dp && !narrow
-    Box(GlanceModifier.fillMaxSize().background(if(look.border) Color(colors.accent) else Color.Transparent).cornerRadius(look.radius.dp).padding(if(look.border) 2.dp else 0.dp)) {
+    Box(GlanceModifier.fillMaxSize().clickable(actionStartActivity<MainActivity>()).background(if(look.border) Color(colors.accent) else Color.Transparent).cornerRadius(look.radius.dp).padding(if(look.border) 2.dp else 0.dp)) {
     Column(
         modifier = GlanceModifier.fillMaxSize().background(Color(colors.bg).let { it.copy(alpha = it.alpha * opacity / 100f) })
             .cornerRadius(look.radius.dp).padding(if (short) 10.dp else 14.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Row(GlanceModifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-            Text(if (english) "DAILYMOJI • TODAY" else "DAILYMOJI • BUGÜN", modifier = GlanceModifier.defaultWeight().clickable(actionStartActivity<MainActivity>()), style = TextStyle(color = accent, fontSize = (10 * font).sp, fontWeight = FontWeight.Bold), maxLines = 1)
+            Text(if (english) "DAILYMOJI • TODAY" else "DAILYMOJI • BUGÜN", modifier = GlanceModifier.defaultWeight(), style = TextStyle(color = accent, fontSize = (10 * font).sp, fontWeight = FontWeight.Bold), maxLines = 1)
             Box(GlanceModifier.size(32.dp).background(Color(colors.surface)).cornerRadius(12.dp).clickable(actionSendBroadcast(rainIntent)), contentAlignment = Alignment.Center) {
                 Text("✨", style = TextStyle(fontSize = 17.sp))
             }
         }
         Spacer(GlanceModifier.height(if (short) 2.dp else 6.dp))
         if (narrow) {
-            Text(emoji.symbol, modifier = GlanceModifier.clickable(actionStartActivity<MainActivity>()), style = TextStyle(fontSize = ((if (short) 30 else 42) * font).sp))
-            Text(emoji.title(english), modifier = GlanceModifier.clickable(actionStartActivity<MainActivity>()), style = TextStyle(color = ink, fontSize = (14 * font).sp, fontWeight = FontWeight.Bold), maxLines = 2)
+            Text(emoji.symbol, style = TextStyle(fontSize = ((if (short) 30 else 42) * font).sp))
+            Text(emoji.title(english), style = TextStyle(color = ink, fontSize = (14 * font).sp, fontWeight = FontWeight.Bold), maxLines = 2)
             if (!short && meaning) {
                 Spacer(GlanceModifier.height(4.dp))
                 Text(emoji.description(english), style = TextStyle(color = muted, fontSize = (12 * font).sp), maxLines = 3)

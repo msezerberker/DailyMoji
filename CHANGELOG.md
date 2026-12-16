@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.6.2
+- Restore the entire widget card as an app launch target while keeping the sparkle button a separate broadcast action.
+
 ## 0.6.1
 - Start Emoji Rain with an explicit private broadcast rather than launching an activity.
 - Separate sparkle action from main app click targets; request overlay permission explicitly in settings.
