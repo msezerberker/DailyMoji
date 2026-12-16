@@ -30,6 +30,8 @@ fun DailyMojiScreen(c: Context, revision: Int, page: Int, onPage:(Int)->Unit, on
     val p=palette(if(theme=="transparent") "dark" else theme)
     val scheme=if(theme=="light" || theme=="pastel") lightColorScheme(primary=Color(p.accent),background=Color(p.bg),surface=Color(p.surface),onSurface=Color(p.ink),onBackground=Color(p.ink),onPrimary=Color.White)
     else darkColorScheme(primary=Color(p.accent),background=Color(p.bg),surface=Color(p.surface),onSurface=Color(p.ink),onBackground=Color(p.ink),onPrimary=Color(p.bg))
+    var previewFont by remember(revision){mutableStateOf(Preferences.fontPercent(c))}
+    var previewOpacity by remember(revision){mutableStateOf(Preferences.opacity(c))}
     val catalog=remember { EmojiRepository.all(c) }
     val current=remember(revision){EmojiRepository.today(c)}
     val categories=remember { listOf("")+catalog.map{it.category}.distinct().sorted() }
@@ -69,13 +71,13 @@ fun DailyMojiScreen(c: Context, revision: Int, page: Int, onPage:(Int)->Unit, on
                     }
                     3 -> Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(vertical=12.dp),verticalArrangement=Arrangement.spacedBy(10.dp)) {
                         Text(tr("Widget ön izlemesi","Widget preview"),style=MaterialTheme.typography.titleLarge)
-                        WidgetPreview(current,english,theme,Preferences.fontPercent(c),Preferences.opacity(c),Preferences.showMeaning(c),Preferences.showExample(c),Preferences.showSecondary(c))
+                        WidgetPreview(current,english,theme,previewFont,previewOpacity,Preferences.showMeaning(c),Preferences.showExample(c),Preferences.showSecondary(c))
                         Choice(tr("Dil","Language"),if(english)"English" else "Türkçe",listOf("Türkçe","English"),{it}){Preferences.setEnglish(c,it=="English");onChange()}
                         Choice(tr("Tema","Theme"),theme,listOf("dark","amoled","pastel","light","transparent"),{it}){Preferences.setTheme(c,it);onChange()}
                         Choice(tr("Günlük kategori","Daily category"),Preferences.category(c),categories,::categoryName){Preferences.setCategory(c,it);onChange()}
                         Choice(tr("Değişim saati","Refresh hour"),Preferences.hour(c).toString(),(0..23).map{it.toString()},{it.padStart(2,'0')+":00"}){Preferences.setHour(c,it.toInt());onChange()}
-                        SettingSlider(tr("Yazı boyutu","Font size"),Preferences.fontPercent(c),85..125){Preferences.setInt(c,"fontPercent",it);onChange()}
-                        SettingSlider(tr("Opaklık","Opacity"),Preferences.opacity(c),0..100){Preferences.setInt(c,"opacity",it);onChange()}
+                        SettingSlider(tr("Yazı boyutu","Font size"),Preferences.fontPercent(c),85..125,{previewFont=it}){Preferences.setInt(c,"fontPercent",it);onChange()}
+                        SettingSlider(tr("Opaklık","Opacity"),Preferences.opacity(c),0..100,{previewOpacity=it}){Preferences.setInt(c,"opacity",it);onChange()}
                         Toggle(tr("Anlam","Meaning"),Preferences.showMeaning(c)){Preferences.setBool(c,"showMeaning",it);onChange()}
                         Toggle(tr("Kullanım örneği","Example"),Preferences.showExample(c)){Preferences.setBool(c,"showExample",it);onChange()}
                         Toggle(tr("İkinci dilde isim","Secondary name"),Preferences.showSecondary(c)){Preferences.setBool(c,"showSecondary",it);onChange()}
@@ -125,10 +127,10 @@ fun DailyMojiScreen(c: Context, revision: Int, page: Int, onPage:(Int)->Unit, on
     }
 }
 @Composable private fun Toggle(title:String,value:Boolean,onChange:(Boolean)->Unit){Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically){Text(title,Modifier.weight(1f));Switch(checked=value,onCheckedChange=onChange)}}
-@Composable private fun SettingSlider(title:String,value:Int,range:IntRange,onChange:(Int)->Unit){
+@Composable private fun SettingSlider(title:String,value:Int,range:IntRange,onPreview:(Int)->Unit,onChange:(Int)->Unit){
     var draft by remember(value){mutableStateOf(value.toFloat())}
     Text(title+": "+draft.toInt()+"%")
-    Slider(value=draft,onValueChange={draft=it},valueRange=range.first.toFloat()..range.last.toFloat(),onValueChangeFinished={onChange(draft.toInt())})
+    Slider(value=draft,onValueChange={draft=it;onPreview(it.toInt())},valueRange=range.first.toFloat()..range.last.toFloat(),onValueChangeFinished={onChange(draft.toInt())})
 }
 @Composable private fun EmojiDetail(e:Emoji,english:Boolean,saved:Boolean,onFavorite:()->Unit,onCopy:()->Unit,onShare:()->Unit){
     Card(Modifier.fillMaxWidth()){Column(Modifier.padding(20.dp),verticalArrangement=Arrangement.spacedBy(8.dp)){

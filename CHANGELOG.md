@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.0
+- Material 3 Compose screens and live settings preview.
+- Individual widget theme, language and category overrides.
+- Optional daily notifications and accent-insensitive ranked search.
+- More original bilingual examples and search regression tests.
+
 ## 0.4.1
 - Refresh live Glance state immediately when settings change, with WorkManager fallback.
 - Highlight selected navigation tab and keep it visible in the horizontal menu.

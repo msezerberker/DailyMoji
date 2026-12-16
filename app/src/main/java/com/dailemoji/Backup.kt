@@ -7,7 +7,7 @@ import java.time.LocalDate
 
 object Backup {
     private val ints = mapOf("hour" to 0..23, "fontPercent" to 85..125, "opacity" to 0..100)
-    private val bools = setOf("english","showMeaning","showExample","showSecondary")
+    private val bools = setOf("english","showMeaning","showExample","showSecondary","notifications")
     private val themes = setOf("dark","light","pastel","amoled","transparent")
     fun export(context: Context): String {
         val data = JSONObject()
