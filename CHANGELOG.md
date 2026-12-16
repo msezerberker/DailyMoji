@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.5.2
+- Emoji Rain uses a temporary transparent touch-through overlay instead of a dedicated screen.
+- First use requires explicit Android display-over-other-apps permission.
+- Repeat taps restart the effect; automatic cleanup after the burst or ten seconds.
+
 ## 0.5.1
 - Widget sparkle button launches an emoji rain screen using that widget's current emoji.
 - Initial automatic burst and continuous emission while holding the animation screen, with random directions and sizes.
