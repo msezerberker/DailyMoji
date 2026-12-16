@@ -46,6 +46,8 @@ jobs:
         run: gradle :app:testDebugUnitTest --stacktrace
       - name: Build debug APK
         run: gradle :app:assembleDebug --stacktrace -PdailyMojiBuildNumber="$GITHUB_RUN_NUMBER"
+      - name: Build optimized release APK
+        run: gradle :app:assembleRelease --stacktrace -PdailyMojiBuildNumber="$GITHUB_RUN_NUMBER"
       - name: Sign APK with persistent release key
         env:
           KEYSTORE_B64: ${{ secrets.DAILYMOJI_KEYSTORE_B64 }}
@@ -61,7 +63,7 @@ jobs:
           trap 'rm -f "$KEYSTORE"' EXIT
           printf '%s' "$KEYSTORE_B64" | base64 --decode > "$KEYSTORE"
           APK_SIGNER="$ANDROID_HOME/build-tools/35.0.0/apksigner"
-          "$APK_SIGNER" sign --ks "$KEYSTORE" --ks-key-alias dailemoji --ks-pass env:STORE_PASSWORD --key-pass env:KEY_PASSWORD --out "$RUNNER_TEMP/DailyMoji.apk" app/build/outputs/apk/debug/app-debug.apk
+          "$APK_SIGNER" sign --ks "$KEYSTORE" --ks-key-alias dailemoji --ks-pass env:STORE_PASSWORD --key-pass env:KEY_PASSWORD --out "$RUNNER_TEMP/DailyMoji.apk" app/build/outputs/apk/release/app-release-unsigned.apk
           "$APK_SIGNER" verify --print-certs "$RUNNER_TEMP/DailyMoji.apk"
       - name: Publish APK release
         env:
@@ -73,6 +75,11 @@ jobs:
           fi
           gh release create "build-$GITHUB_RUN_NUMBER" "$RUNNER_TEMP/DailyMoji.apk" --target "$(git rev-parse HEAD)" --title "DailyMoji build $GITHUB_RUN_NUMBER" --notes "Automated Android APK. Signed with the project key." --latest
 
+      - uses: actions/upload-artifact@v4
+        with:
+          name: DailyMoji-release-unsigned
+          path: app/build/outputs/apk/release/app-release-unsigned.apk
+          if-no-files-found: error
       - uses: actions/upload-artifact@v4
         with:
           name: DailyMoji-debug

@@ -10,10 +10,17 @@ android {
         minSdk = 26
         targetSdk = 35
         versionCode = providers.gradleProperty("dailyMojiBuildNumber").orNull?.toInt() ?: 5
-        versionName = "0.5.2"
+        versionName = "0.6.0"
     }
     compileOptions { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 }
     kotlinOptions { jvmTarget = "17" }
+    buildTypes {
+        release {
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+        }
+    }
     buildFeatures { compose = true }
     composeOptions { kotlinCompilerExtensionVersion = "1.5.15" }
 }
