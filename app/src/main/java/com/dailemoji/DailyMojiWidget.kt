@@ -15,7 +15,7 @@ import androidx.datastore.preferences.core.Preferences as GlancePreferences
 import androidx.glance.background
 import androidx.glance.action.clickable
 import android.content.Intent
-import androidx.glance.action.actionStartActivity
+import androidx.glance.appwidget.action.actionStartActivity
 import androidx.glance.appwidget.action.actionSendBroadcast
 import androidx.glance.appwidget.GlanceAppWidget
 import androidx.glance.appwidget.GlanceAppWidgetReceiver
@@ -46,14 +46,14 @@ class DailyMojiWidget : GlanceAppWidget() {
             val secondary = state[WidgetPreferences.secondary] ?: look.secondary
             // Read the revision in composition so daily and settings updates invalidate live sessions.
             androidx.compose.runtime.key(state[WidgetPreferences.revision]) {
-                EmojiCard(emoji, english, colors, font, opacity, meaning, example, secondary, look, Intent(local, EmojiRainReceiver::class.java).apply { putExtra("symbol",emoji.symbol); putExtra("english",english); data=android.net.Uri.parse("dailymoji://rain/"+widgetId) })
+                EmojiCard(emoji, english, colors, font, opacity, meaning, example, secondary, look, Intent(local, MainActivity::class.java).apply { putExtra("openedWidgetId",widgetId); data=android.net.Uri.parse("dailymoji://widget/"+widgetId) }, Intent(local, EmojiRainReceiver::class.java).apply { putExtra("symbol",emoji.symbol); putExtra("english",english); data=android.net.Uri.parse("dailymoji://rain/"+widgetId) })
             }
         }
     }
 }
 
 @Composable
-private fun EmojiCard(emoji: Emoji, english: Boolean, colors: Palette, font: Float, opacity: Int, meaning: Boolean, example: Boolean, secondary: Boolean, look: WidgetLook, rainIntent: Intent) {
+private fun EmojiCard(emoji: Emoji, english: Boolean, colors: Palette, font: Float, opacity: Int, meaning: Boolean, example: Boolean, secondary: Boolean, look: WidgetLook, appIntent: Intent, rainIntent: Intent) {
     val ink = ColorProvider(Color(colors.ink))
     val muted = ColorProvider(Color(colors.muted))
     val accent = ColorProvider(Color(colors.accent))
@@ -61,7 +61,7 @@ private fun EmojiCard(emoji: Emoji, english: Boolean, colors: Palette, font: Flo
     val narrow = size.width < 220.dp || look.layout == "vertical"
     val short = size.height < 130.dp
     val expanded = size.height >= 210.dp && !narrow
-    Box(GlanceModifier.fillMaxSize().clickable(actionStartActivity<MainActivity>()).background(if(look.border) Color(colors.accent) else Color.Transparent).cornerRadius(look.radius.dp).padding(if(look.border) 2.dp else 0.dp)) {
+    Box(GlanceModifier.fillMaxSize().clickable(actionStartActivity(appIntent)).background(if(look.border) Color(colors.accent) else Color.Transparent).cornerRadius(look.radius.dp).padding(if(look.border) 2.dp else 0.dp)) {
     Column(
         modifier = GlanceModifier.fillMaxSize().background(Color(colors.bg).let { it.copy(alpha = it.alpha * opacity / 100f) })
             .cornerRadius(look.radius.dp).padding(if (short) 10.dp else 14.dp),

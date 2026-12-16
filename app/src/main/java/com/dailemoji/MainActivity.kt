@@ -23,6 +23,10 @@ import androidx.work.WorkManager
 
 class MainActivity : ComponentActivity() {
     private var page = 0
+    private var openedWidgetId: Int? = null
+    private fun readWidgetIntent(intent: android.content.Intent?) {
+        openedWidgetId = intent?.getIntExtra("openedWidgetId",-1)?.takeIf { id -> id > 0 && android.appwidget.AppWidgetManager.getInstance(this).getAppWidgetInfo(id)?.provider?.packageName == packageName }
+    }
     private var revision by mutableStateOf(0)
     private var screenInstalled = false
     private val widgetScope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
@@ -145,12 +149,15 @@ class MainActivity : ComponentActivity() {
     }
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        readWidgetIntent(intent)
         DailyEmojiWorker.schedule(this)
         render()
         checkUpdates(false)
     }
     override fun onNewIntent(intent: android.content.Intent) {
         super.onNewIntent(intent)
+        setIntent(intent)
+        readWidgetIntent(intent)
         page = 0
         render()
     }
@@ -161,7 +168,7 @@ class MainActivity : ComponentActivity() {
         screenInstalled=true
         setContent {
             val generation=revision
-            DailyMojiScreen(this, generation, page,
+            DailyMojiScreen(this, generation, page, openedWidgetId=openedWidgetId,
                 onPage={ page=it; render() },
                 onChange={ refreshWidget(); render() },
                 onCopy={ copyEmoji(it) }, onShare={ shareEmoji(it) },

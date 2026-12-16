@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.6.4
+- Synchronize Today with the selected global source and with the individual widget used to open the app.
+
 ## 0.6.3
 - Group settings into collapsible sections.
 - Allow non-empty personal collections as exclusive global and per-widget emoji sources; validate backup source keys.

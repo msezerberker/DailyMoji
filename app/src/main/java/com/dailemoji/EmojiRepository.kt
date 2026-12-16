@@ -40,7 +40,7 @@ object EmojiRepository {
         val catalog = full.filter { EmojiSource.matches(category,it.category,it.symbol,groups) }.ifEmpty { full }
         val day = date.toString()
         val history = Preferences.history(context)
-        history[day]?.let { symbol -> full.find { it.symbol == symbol }?.let { if(!EmojiSource.isCollection(category) || it in catalog) return it } }
+        history[day]?.let { symbol -> full.find { it.symbol == symbol }?.let { if(it in catalog) return it } }
         val selected = DailyRules.choose(catalog.map { it.symbol }, history, date)
         val emoji = catalog.first { it.symbol == selected }
         Preferences.remember(context, day, emoji.symbol)

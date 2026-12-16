@@ -23,7 +23,7 @@ import kotlin.random.Random
 @Composable
 fun DailyMojiScreen(c: Context, revision: Int, page: Int, onPage:(Int)->Unit, onChange:()->Unit,
                     onCopy:(Emoji)->Unit,onShare:(Emoji)->Unit,onBackup:(Boolean)->Unit,onUpdates:()->Unit,
-                    onNotifications:(Boolean)->Unit) {
+                    onNotifications:(Boolean)->Unit, openedWidgetId:Int?=null) {
     val english=remember(revision){Preferences.english(c)}
     fun tr(t:String,e:String)=if(english)e else t
     val theme=remember(revision){Preferences.theme(c)}
@@ -34,6 +34,7 @@ fun DailyMojiScreen(c: Context, revision: Int, page: Int, onPage:(Int)->Unit, on
     var previewOpacity by remember(revision){mutableStateOf(Preferences.opacity(c))}
     val catalog=remember { EmojiRepository.all(c) }
     val current=remember(revision){EmojiRepository.today(c)}
+    val widgetCurrent=remember(revision,openedWidgetId){openedWidgetId?.let{EmojiRepository.forCategory(c,WidgetOverrides.get(c,it).category)} ?: current}
     val categories=remember(revision) { listOf("")+catalog.map{it.category}.distinct().sorted() }
     val sources=remember(revision){categories+EmojiSource.options(Collections.read(c))}
     fun categoryName(v:String)=if(EmojiSource.isCollection(v)) EmojiSource.label(v,english) else if(english) v.ifEmpty{"All"} else when(v){
@@ -59,7 +60,7 @@ fun DailyMojiScreen(c: Context, revision: Int, page: Int, onPage:(Int)->Unit, on
                 }
                 when(page) {
                     0 -> LazyColumn(Modifier.weight(1f),verticalArrangement=Arrangement.spacedBy(12.dp),contentPadding=PaddingValues(vertical=16.dp)) {
-                        item { EmojiDetail(current,english,current.symbol in Preferences.favorites(c),{Preferences.toggleFavorite(c,current.symbol);onChange()},{onCopy(current)},{onShare(current)}) }
+                        item { EmojiDetail(widgetCurrent,english,widgetCurrent.symbol in Preferences.favorites(c),{Preferences.toggleFavorite(c,widgetCurrent.symbol);onChange()},{onCopy(widgetCurrent)},{onShare(widgetCurrent)}) }
                         item { Text(tr("Ana ekrandan DailyMoji widget'ını ekleyebilirsin.","Add DailyMoji from your home screen widget picker.")) }
                     }
                     1,2 -> {
