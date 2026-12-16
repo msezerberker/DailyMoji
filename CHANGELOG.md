@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.6.1
+- Start Emoji Rain with an explicit private broadcast rather than launching an activity.
+- Separate sparkle action from main app click targets; request overlay permission explicitly in settings.
+
 ## 0.6.0
 - Six configurable emoji effects, optional vibration and screen-off cleanup.
 - Widget appearance editor and per-widget content settings.

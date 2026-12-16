@@ -14,6 +14,13 @@ import java.time.LocalDateTime
     fun tr(t:String,e:String)=if(en)e else t
     fun set(k:String,v:String){Preferences.prefs(c).edit().putString(k,v).apply();onChange()}
     Text("Emoji Rain",style=MaterialTheme.typography.titleLarge)
+    OutlinedButton(onClick={
+        try {
+            c.startActivity(android.content.Intent(android.provider.Settings.ACTION_MANAGE_OVERLAY_PERMISSION,android.net.Uri.parse("package:"+c.packageName)).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK))
+        } catch(_:Exception) {
+            android.widget.Toast.makeText(c,tr("İzin ekranı açılamadı","Could not open permission settings"),android.widget.Toast.LENGTH_SHORT).show()
+        }
+    }) { Text(tr("Ekran üzerinde gösterim izni","Display over other apps permission")) }
     Choice(tr("Efekt","Effect"),cfg.effect,RainConfig.effects,{v->if(en)v else mapOf("rain" to "Yağmur","burst" to "Patlama","confetti" to "Konfeti","spiral" to "Spiral","bubble" to "Baloncuk","gravity" to "Yer çekimi")[v]?:v}){set("rainEffect",it)}
     Choice(tr("Yön (yağmur)","Direction (rain)"),cfg.direction,RainConfig.directions,{v->if(en)v else mapOf("random" to "Rastgele","down" to "Aşağı","up" to "Yukarı","left" to "Sol","right" to "Sağ")[v]?:v}){set("rainDirection",it)}
     listOf(Triple("rainSeconds",tr("Süre (sn)","Duration (s)"),cfg.seconds to (1..10)),Triple("rainDensity",tr("Yoğunluk (emoji/sn)","Density (emoji/s)"),cfg.density to (5..35)),Triple("rainSize",tr("Boyut (dp)","Size (dp)"),cfg.size to (20..70)),Triple("rainSpeed",tr("Hız (%)","Speed (%)"),cfg.speed to (50..200))).forEach{(k,label,pair)->

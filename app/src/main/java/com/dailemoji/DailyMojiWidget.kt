@@ -16,7 +16,7 @@ import androidx.glance.background
 import androidx.glance.action.clickable
 import android.content.Intent
 import androidx.glance.action.actionStartActivity
-import androidx.glance.appwidget.action.actionStartActivity
+import androidx.glance.appwidget.action.actionSendBroadcast
 import androidx.glance.appwidget.GlanceAppWidget
 import androidx.glance.appwidget.GlanceAppWidgetReceiver
 import androidx.glance.appwidget.SizeMode
@@ -46,7 +46,7 @@ class DailyMojiWidget : GlanceAppWidget() {
             val secondary = state[WidgetPreferences.secondary] ?: look.secondary
             // Read the revision in composition so daily and settings updates invalidate live sessions.
             androidx.compose.runtime.key(state[WidgetPreferences.revision]) {
-                EmojiCard(emoji, english, colors, font, opacity, meaning, example, secondary, look, Intent(local, EmojiRainActivity::class.java).apply { putExtra("symbol",emoji.symbol); putExtra("english",english); data=android.net.Uri.parse("dailymoji://rain/"+widgetId) })
+                EmojiCard(emoji, english, colors, font, opacity, meaning, example, secondary, look, Intent(local, EmojiRainReceiver::class.java).apply { putExtra("symbol",emoji.symbol); putExtra("english",english); data=android.net.Uri.parse("dailymoji://rain/"+widgetId) })
             }
         }
     }
@@ -64,19 +64,19 @@ private fun EmojiCard(emoji: Emoji, english: Boolean, colors: Palette, font: Flo
     Box(GlanceModifier.fillMaxSize().background(if(look.border) Color(colors.accent) else Color.Transparent).cornerRadius(look.radius.dp).padding(if(look.border) 2.dp else 0.dp)) {
     Column(
         modifier = GlanceModifier.fillMaxSize().background(Color(colors.bg).let { it.copy(alpha = it.alpha * opacity / 100f) })
-            .cornerRadius(look.radius.dp).clickable(actionStartActivity<MainActivity>()).padding(if (short) 10.dp else 14.dp),
+            .cornerRadius(look.radius.dp).padding(if (short) 10.dp else 14.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Row(GlanceModifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-            Text(if (english) "DAILYMOJI • TODAY" else "DAILYMOJI • BUGÜN", modifier = GlanceModifier.defaultWeight(), style = TextStyle(color = accent, fontSize = (10 * font).sp, fontWeight = FontWeight.Bold), maxLines = 1)
-            Box(GlanceModifier.size(32.dp).background(Color(colors.surface)).cornerRadius(12.dp).clickable(actionStartActivity(rainIntent)), contentAlignment = Alignment.Center) {
+            Text(if (english) "DAILYMOJI • TODAY" else "DAILYMOJI • BUGÜN", modifier = GlanceModifier.defaultWeight().clickable(actionStartActivity<MainActivity>()), style = TextStyle(color = accent, fontSize = (10 * font).sp, fontWeight = FontWeight.Bold), maxLines = 1)
+            Box(GlanceModifier.size(32.dp).background(Color(colors.surface)).cornerRadius(12.dp).clickable(actionSendBroadcast(rainIntent)), contentAlignment = Alignment.Center) {
                 Text("✨", style = TextStyle(fontSize = 17.sp))
             }
         }
         Spacer(GlanceModifier.height(if (short) 2.dp else 6.dp))
         if (narrow) {
-            Text(emoji.symbol, style = TextStyle(fontSize = ((if (short) 30 else 42) * font).sp))
-            Text(emoji.title(english), style = TextStyle(color = ink, fontSize = (14 * font).sp, fontWeight = FontWeight.Bold), maxLines = 2)
+            Text(emoji.symbol, modifier = GlanceModifier.clickable(actionStartActivity<MainActivity>()), style = TextStyle(fontSize = ((if (short) 30 else 42) * font).sp))
+            Text(emoji.title(english), modifier = GlanceModifier.clickable(actionStartActivity<MainActivity>()), style = TextStyle(color = ink, fontSize = (14 * font).sp, fontWeight = FontWeight.Bold), maxLines = 2)
             if (!short && meaning) {
                 Spacer(GlanceModifier.height(4.dp))
                 Text(emoji.description(english), style = TextStyle(color = muted, fontSize = (12 * font).sp), maxLines = 3)
