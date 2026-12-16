@@ -23,15 +23,16 @@ object WidgetPreferences {
         val ids = GlanceAppWidgetManager(context).getGlanceIds(DailyMojiWidget::class.java)
         for (id in ids) {
             val config = WidgetOverrides.get(context,GlanceAppWidgetManager(context).getAppWidgetId(id))
+            val look = WidgetOverrides.look(context,GlanceAppWidgetManager(context).getAppWidgetId(id))
             updateAppWidgetState(context,id) { state ->
                 state[english] = config.english
                 state[category] = config.category
                 state[theme] = config.theme
-                state[font] = Preferences.fontPercent(context)
-                state[opacity] = Preferences.opacity(context)
-                state[meaning] = Preferences.showMeaning(context)
-                state[example] = Preferences.showExample(context)
-                state[secondary] = Preferences.showSecondary(context)
+                state[font] = look.font
+                state[opacity] = look.opacity
+                state[meaning] = look.meaning
+                state[example] = look.example
+                state[secondary] = look.secondary
                 state[revision] = (state[revision] ?: 0L) + 1L
             }
         }

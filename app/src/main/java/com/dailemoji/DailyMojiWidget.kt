@@ -37,32 +37,34 @@ class DailyMojiWidget : GlanceAppWidget() {
             val config = WidgetOverrides.get(local,widgetId)
             val emoji = EmojiRepository.forCategory(local,state[WidgetPreferences.category] ?: config.category)
             val english = state[WidgetPreferences.english] ?: config.english
-            val colors = palette(state[WidgetPreferences.theme] ?: config.theme)
-            val font = (state[WidgetPreferences.font] ?: Preferences.fontPercent(local)) / 100f
-            val opacity = state[WidgetPreferences.opacity] ?: Preferences.opacity(local)
-            val meaning = state[WidgetPreferences.meaning] ?: Preferences.showMeaning(local)
-            val example = state[WidgetPreferences.example] ?: Preferences.showExample(local)
-            val secondary = state[WidgetPreferences.secondary] ?: Preferences.showSecondary(local)
+            val look = WidgetOverrides.look(local,widgetId)
+            val colors = WidgetOverrides.colors(state[WidgetPreferences.theme] ?: config.theme,look)
+            val font = (state[WidgetPreferences.font] ?: look.font) / 100f
+            val opacity = state[WidgetPreferences.opacity] ?: look.opacity
+            val meaning = state[WidgetPreferences.meaning] ?: look.meaning
+            val example = state[WidgetPreferences.example] ?: look.example
+            val secondary = state[WidgetPreferences.secondary] ?: look.secondary
             // Read the revision in composition so daily and settings updates invalidate live sessions.
             androidx.compose.runtime.key(state[WidgetPreferences.revision]) {
-                EmojiCard(emoji, english, colors, font, opacity, meaning, example, secondary, Intent(local, EmojiRainActivity::class.java).apply { putExtra("symbol",emoji.symbol); putExtra("english",english); data=android.net.Uri.parse("dailymoji://rain/"+widgetId) })
+                EmojiCard(emoji, english, colors, font, opacity, meaning, example, secondary, look, Intent(local, EmojiRainActivity::class.java).apply { putExtra("symbol",emoji.symbol); putExtra("english",english); data=android.net.Uri.parse("dailymoji://rain/"+widgetId) })
             }
         }
     }
 }
 
 @Composable
-private fun EmojiCard(emoji: Emoji, english: Boolean, colors: Palette, font: Float, opacity: Int, meaning: Boolean, example: Boolean, secondary: Boolean, rainIntent: Intent) {
+private fun EmojiCard(emoji: Emoji, english: Boolean, colors: Palette, font: Float, opacity: Int, meaning: Boolean, example: Boolean, secondary: Boolean, look: WidgetLook, rainIntent: Intent) {
     val ink = ColorProvider(Color(colors.ink))
     val muted = ColorProvider(Color(colors.muted))
     val accent = ColorProvider(Color(colors.accent))
     val size = LocalSize.current
-    val narrow = size.width < 220.dp
+    val narrow = size.width < 220.dp || look.layout == "vertical"
     val short = size.height < 130.dp
     val expanded = size.height >= 210.dp && !narrow
+    Box(GlanceModifier.fillMaxSize().background(if(look.border) Color(colors.accent) else Color.Transparent).cornerRadius(look.radius.dp).padding(if(look.border) 2.dp else 0.dp)) {
     Column(
         modifier = GlanceModifier.fillMaxSize().background(Color(colors.bg).let { it.copy(alpha = it.alpha * opacity / 100f) })
-            .cornerRadius(24.dp).clickable(actionStartActivity<MainActivity>()).padding(if (short) 10.dp else 14.dp),
+            .cornerRadius(look.radius.dp).clickable(actionStartActivity<MainActivity>()).padding(if (short) 10.dp else 14.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Row(GlanceModifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
@@ -104,6 +106,7 @@ private fun EmojiCard(emoji: Emoji, english: Boolean, colors: Palette, font: Flo
                 }
             }
         }
+    }
     }
 }
 
