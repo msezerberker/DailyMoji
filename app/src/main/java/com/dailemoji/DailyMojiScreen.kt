@@ -34,7 +34,7 @@ fun DailyMojiScreen(c: Context, revision: Int, page: Int, onPage:(Int)->Unit, on
     var previewOpacity by remember(revision){mutableStateOf(Preferences.opacity(c))}
     val catalog=remember { EmojiRepository.all(c) }
     val current=remember(revision){EmojiRepository.today(c)}
-    val categories=remember { listOf("")+catalog.map{it.category}.distinct().sorted() }
+    val categories=remember(revision) { listOf("")+catalog.map{it.category}.distinct().sorted() }
     fun categoryName(v:String)=if(english) v.ifEmpty{"All"} else when(v){
         ""->"Tümü"; "Smileys & Emotion"->"Yüzler ve duygular"; "People & Body"->"İnsanlar ve beden"; "Animals & Nature"->"Hayvanlar ve doğa"; "Food & Drink"->"Yiyecek ve içecek"; "Travel & Places"->"Seyahat ve yerler"; "Activities"->"Etkinlikler"; "Objects"->"Nesneler"; "Symbols"->"Semboller"; "Flags"->"Bayraklar"; else->v
     }
@@ -66,7 +66,7 @@ fun DailyMojiScreen(c: Context, revision: Int, page: Int, onPage:(Int)->Unit, on
                         val entries=remember(revision,page){if(page==1) Preferences.history(c).toSortedMap(reverseOrder()).mapNotNull{(d,s)->bySymbol[s]?.let{d to it}} else catalog.filter{it.symbol in Preferences.favorites(c)}.map{"" to it}}
                         LazyColumn(Modifier.weight(1f),verticalArrangement=Arrangement.spacedBy(8.dp),contentPadding=PaddingValues(vertical=12.dp)){
                             if(entries.isEmpty()) item{Text(tr("Henüz kayıt yok.","No entries yet."))}
-                            items(entries){(date,e)->Card(Modifier.fillMaxWidth().clickable{selected=e}){Column(Modifier.padding(16.dp)){if(date.isNotEmpty())Text(date);Text(e.symbol+" "+e.title(english),fontSize=22.sp);Text(e.description(english),maxLines=2)}}}
+                            items(entries){(date,e)->Card(Modifier.fillMaxWidth().clickable{Collections.discover(c,e.symbol);selected=e}){Column(Modifier.padding(16.dp)){if(date.isNotEmpty())Text(date);Text(e.symbol+" "+e.title(english),fontSize=22.sp);Text(e.description(english),maxLines=2)}}}
                         }
                     }
                     3 -> Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(vertical=12.dp),verticalArrangement=Arrangement.spacedBy(10.dp)) {
@@ -81,7 +81,10 @@ fun DailyMojiScreen(c: Context, revision: Int, page: Int, onPage:(Int)->Unit, on
                         Toggle(tr("Anlam","Meaning"),Preferences.showMeaning(c)){Preferences.setBool(c,"showMeaning",it);onChange()}
                         Toggle(tr("Kullanım örneği","Example"),Preferences.showExample(c)){Preferences.setBool(c,"showExample",it);onChange()}
                         Toggle(tr("İkinci dilde isim","Secondary name"),Preferences.showSecondary(c)){Preferences.setBool(c,"showSecondary",it);onChange()}
+                        LookSettings(c,0,revision,onChange)
                         HorizontalDivider()
+                        RainSettings(c,revision,onChange)
+                        CollectionSettings(c,revision,catalog,onChange)
                         Text(tr("Widget başına ayarlar","Individual widgets"),style=MaterialTheme.typography.titleLarge)
                         IndividualWidgets(c,revision,categories,::categoryName,onChange)
                         HorizontalDivider()
@@ -108,6 +111,7 @@ fun DailyMojiScreen(c: Context, revision: Int, page: Int, onPage:(Int)->Unit, on
                         Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(vertical=16.dp),verticalArrangement=Arrangement.spacedBy(12.dp)){
                             Text(tr("Günlük mini test","Daily quiz"),style=MaterialTheme.typography.headlineSmall)
                             Text(tr("Doğru: ","Correct: ")+scores.values.count{it}+" / "+scores.size)
+                            DiscoveryStats(c,catalog,revision)
                             Text(current.symbol,fontSize=64.sp)
                             if(day in scores){Text(if(scores[day]==true)tr("Doğru!","Correct!") else tr("Bugünün testi tamamlandı.","Today's quiz is complete."));Text(current.title(english));Text(current.description(english))}
                             else {Text(tr("Bu emojinin adı nedir?","What is this emoji called?"));choices.forEach{e->OutlinedButton(onClick={Preferences.recordQuiz(c,day,e.symbol==current.symbol);onChange()},modifier=Modifier.fillMaxWidth()){Text(e.title(english))}}}
@@ -120,14 +124,14 @@ fun DailyMojiScreen(c: Context, revision: Int, page: Int, onPage:(Int)->Unit, on
     }
 }
 
-@Composable private fun Choice(label:String,value:String,options:List<String>,display:(String)->String,onSelect:(String)->Unit) {
+@Composable internal fun Choice(label:String,value:String,options:List<String>,display:(String)->String,onSelect:(String)->Unit) {
     var open by remember{mutableStateOf(false)}
     Box { OutlinedButton(onClick={open=true},modifier=Modifier.fillMaxWidth()){Text(label+": "+display(value))}
         DropdownMenu(expanded=open,onDismissRequest={open=false}){options.forEach{v->DropdownMenuItem(text={Text(display(v))},onClick={open=false;onSelect(v)})}}
     }
 }
-@Composable private fun Toggle(title:String,value:Boolean,onChange:(Boolean)->Unit){Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically){Text(title,Modifier.weight(1f));Switch(checked=value,onCheckedChange=onChange)}}
-@Composable private fun SettingSlider(title:String,value:Int,range:IntRange,onPreview:(Int)->Unit,onChange:(Int)->Unit){
+@Composable internal fun Toggle(title:String,value:Boolean,onChange:(Boolean)->Unit){Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically){Text(title,Modifier.weight(1f));Switch(checked=value,onCheckedChange=onChange)}}
+@Composable internal fun SettingSlider(title:String,value:Int,range:IntRange,onPreview:(Int)->Unit,onChange:(Int)->Unit){
     var draft by remember(value){mutableStateOf(value.toFloat())}
     Text(title+": "+draft.toInt()+"%")
     Slider(value=draft,onValueChange={draft=it;onPreview(it.toInt())},valueRange=range.first.toFloat()..range.last.toFloat(),onValueChangeFinished={onChange(draft.toInt())})
@@ -141,10 +145,10 @@ fun DailyMojiScreen(c: Context, revision: Int, page: Int, onPage:(Int)->Unit, on
         Row { TextButton(onClick=onCopy){Text(if(english)"Copy" else "Kopyala")};TextButton(onClick=onShare){Text(if(english)"Share" else "Paylaş")} }
     }}
 }
-@Composable private fun WidgetPreview(e:Emoji,english:Boolean,theme:String,font:Int,opacity:Int,meaning:Boolean,example:Boolean,secondary:Boolean){
-    val p=palette(theme);val f=font/100f
+@Composable private fun WidgetPreview(e:Emoji,english:Boolean,theme:String,font:Int,opacity:Int,meaning:Boolean,example:Boolean,secondary:Boolean,look:WidgetLook?=null){
+    val p=if(look==null)palette(theme) else WidgetOverrides.colors(theme,look);val f=font/100f
     Box(Modifier.fillMaxWidth().background(Color(0xFF8794A5),RoundedCornerShape(24.dp)).padding(12.dp)){
-        Column(Modifier.fillMaxWidth().background(Color(p.bg).let{it.copy(alpha=it.alpha*opacity/100f)},RoundedCornerShape(24.dp)).padding(16.dp),verticalArrangement=Arrangement.spacedBy(6.dp)){
+        Column(Modifier.fillMaxWidth().background(Color(p.bg).let{it.copy(alpha=it.alpha*opacity/100f)},RoundedCornerShape((look?.radius?:24).dp)).then(if(look?.border==true)Modifier.border(2.dp,Color(p.accent),RoundedCornerShape(look.radius.dp)) else Modifier).padding(16.dp),verticalArrangement=Arrangement.spacedBy(6.dp)){
             Text(if(english)"DAILYMOJI • TODAY" else "DAILYMOJI • BUGÜN",color=Color(p.accent),fontSize=(10*f).sp)
             Row(verticalAlignment=Alignment.CenterVertically){Text(e.symbol,fontSize=(36*f).sp);Spacer(Modifier.width(10.dp));Column{Text(e.title(english),color=Color(p.ink),fontSize=(18*f).sp);if(secondary)Text(if(english)e.name else e.englishName,color=Color(p.muted),fontSize=(12*f).sp)}}
             if(meaning)Text(e.description(english),color=Color(p.ink),fontSize=(14*f).sp)
@@ -161,7 +165,9 @@ fun DailyMojiScreen(c: Context, revision: Int, page: Int, onPage:(Int)->Unit, on
         val cfg=remember(id,revision){WidgetOverrides.get(c,id)}
         Card(Modifier.fillMaxWidth()){Column(Modifier.padding(12.dp)){
             Text("Widget "+(i+1)+" (#"+id+")")
-            WidgetPreview(EmojiRepository.forCategory(c,cfg.category),cfg.english,cfg.theme,Preferences.fontPercent(c),Preferences.opacity(c),Preferences.showMeaning(c),Preferences.showExample(c),Preferences.showSecondary(c))
+            val look=remember(id,revision){WidgetOverrides.look(c,id)}
+            WidgetPreview(EmojiRepository.forCategory(c,cfg.category),cfg.english,cfg.theme,look.font,look.opacity,look.meaning,look.example,look.secondary,look)
+            LookSettings(c,id,revision,onChange)
             Choice(if(english)"Theme" else "Tema",cfg.theme,listOf("dark","amoled","pastel","light","transparent"),{it}){WidgetOverrides.set(c,id,cfg.copy(theme=it));onChange()}
             Choice(if(english)"Language" else "Dil",if(cfg.english)"English" else "Türkçe",listOf("Türkçe","English"),{it}){WidgetOverrides.set(c,id,cfg.copy(english=it=="English"));onChange()}
             Choice(if(english)"Category" else "Kategori",cfg.category,categories,categoryName){WidgetOverrides.set(c,id,cfg.copy(category=it));onChange()}

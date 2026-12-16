@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.6.0
+- Six configurable emoji effects, optional vibration and screen-off cleanup.
+- Widget appearance editor and per-widget content settings.
+- Custom emoji collections, discovery statistics and learning streaks.
+- Extended backup validation, bilingual examples and optimized release builds.
+
 ## 0.5.2
 - Emoji Rain uses a temporary transparent touch-through overlay instead of a dedicated screen.
 - First use requires explicit Android display-over-other-apps permission.

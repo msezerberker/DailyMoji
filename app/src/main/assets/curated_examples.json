@@ -1125,5 +1125,285 @@
     "example": "Sabah havuza gidiyorum. 🏊",
     "meaningEn": "Swimming.",
     "exampleEn": "I'm going to the pool in the morning. 🏊"
+  },
+  {
+    "emoji": "🦊",
+    "meaning": "Tilki; kurnazlık veya doğa.",
+    "example": "Ormanda bir tilki gördük. 🦊",
+    "meaningEn": "A fox; cleverness or wildlife.",
+    "exampleEn": "We spotted a fox in the woods. 🦊"
+  },
+  {
+    "emoji": "🐻",
+    "meaning": "Ayı; doğa veya sevimlilik.",
+    "example": "Bu oyuncak ayı çok tatlı. 🐻",
+    "meaningEn": "A bear; wildlife or cuteness.",
+    "exampleEn": "This teddy bear is adorable. 🐻"
+  },
+  {
+    "emoji": "🐼",
+    "meaning": "Panda; sevimlilik veya koruma.",
+    "example": "Panda videosu izleyelim. 🐼",
+    "meaningEn": "A panda; cuteness or conservation.",
+    "exampleEn": "Let's watch a panda video. 🐼"
+  },
+  {
+    "emoji": "🐨",
+    "meaning": "Koala; dinlenme veya doğa.",
+    "example": "Bugün koala gibi uyuyacağım. 🐨",
+    "meaningEn": "A koala; rest or wildlife.",
+    "exampleEn": "I'm going to sleep like a koala today. 🐨"
+  },
+  {
+    "emoji": "🐯",
+    "meaning": "Kaplan; güç veya vahşi yaşam.",
+    "example": "Kaplanları uzaktan izledik. 🐯",
+    "meaningEn": "A tiger; strength or wildlife.",
+    "exampleEn": "We watched the tigers from a distance. 🐯"
+  },
+  {
+    "emoji": "🦁",
+    "meaning": "Aslan; cesaret veya güç.",
+    "example": "Sahneye cesaretle çık! 🦁",
+    "meaningEn": "A lion; courage or strength.",
+    "exampleEn": "Walk onto that stage with courage! 🦁"
+  },
+  {
+    "emoji": "🐮",
+    "meaning": "İnek; çiftlik veya süt.",
+    "example": "Çiftlikte inekleri besledik. 🐮",
+    "meaningEn": "A cow; farming or milk.",
+    "exampleEn": "We fed the cows at the farm. 🐮"
+  },
+  {
+    "emoji": "🐷",
+    "meaning": "Domuz; çiftlik hayvanı.",
+    "example": "Çiftlikte küçük bir domuz vardı. 🐷",
+    "meaningEn": "A pig; a farm animal.",
+    "exampleEn": "There was a little pig at the farm. 🐷"
+  },
+  {
+    "emoji": "🐸",
+    "meaning": "Kurbağa; sulak alanlar.",
+    "example": "Göletin yanında kurbağalar var. 🐸",
+    "meaningEn": "A frog; wetlands.",
+    "exampleEn": "There are frogs by the pond. 🐸"
+  },
+  {
+    "emoji": "🐵",
+    "meaning": "Maymun; oyunbazlık.",
+    "example": "Maymunlar dallarda oynuyor. 🐵",
+    "meaningEn": "A monkey; playfulness.",
+    "exampleEn": "The monkeys are playing in the branches. 🐵"
+  },
+  {
+    "emoji": "🐔",
+    "meaning": "Tavuk; çiftlik veya kümes.",
+    "example": "Tavuklara yem verdim. 🐔",
+    "meaningEn": "A chicken; farms or poultry.",
+    "exampleEn": "I fed the chickens. 🐔"
+  },
+  {
+    "emoji": "🐧",
+    "meaning": "Penguen; soğuk iklim.",
+    "example": "Penguenler buzun üzerinde yürüyordu. 🐧",
+    "meaningEn": "A penguin; cold climates.",
+    "exampleEn": "The penguins were walking on the ice. 🐧"
+  },
+  {
+    "emoji": "🦆",
+    "meaning": "Ördek; göl veya doğa.",
+    "example": "Gölde ördekler yüzüyor. 🦆",
+    "meaningEn": "A duck; lakes or nature.",
+    "exampleEn": "Ducks are swimming in the lake. 🦆"
+  },
+  {
+    "emoji": "🦉",
+    "meaning": "Baykuş; gece veya bilgelik.",
+    "example": "Gece bir baykuş sesi duydum. 🦉",
+    "meaningEn": "An owl; night or wisdom.",
+    "exampleEn": "I heard an owl last night. 🦉"
+  },
+  {
+    "emoji": "🦋",
+    "meaning": "Kelebek; değişim veya güzellik.",
+    "example": "Bahçeye kelebekler geldi. 🦋",
+    "meaningEn": "A butterfly; change or beauty.",
+    "exampleEn": "Butterflies came into the garden. 🦋"
+  },
+  {
+    "emoji": "🐝",
+    "meaning": "Arı; bal veya çalışkanlık.",
+    "example": "Çiçeklerin etrafında arılar var. 🐝",
+    "meaningEn": "A bee; honey or diligence.",
+    "exampleEn": "Bees are buzzing around the flowers. 🐝"
+  },
+  {
+    "emoji": "🐞",
+    "meaning": "Uğur böceği; şans veya doğa.",
+    "example": "Yaprağın üzerinde uğur böceği var. 🐞",
+    "meaningEn": "A ladybug; luck or nature.",
+    "exampleEn": "There's a ladybug on the leaf. 🐞"
+  },
+  {
+    "emoji": "🐢",
+    "meaning": "Kaplumbağa; yavaşlık veya sabır.",
+    "example": "Acele etme, zamanımız var. 🐢",
+    "meaningEn": "A turtle; slowness or patience.",
+    "exampleEn": "Don't rush, we have plenty of time. 🐢"
+  },
+  {
+    "emoji": "🐬",
+    "meaning": "Yunus; deniz veya neşe.",
+    "example": "Tekneden yunusları gördük. 🐬",
+    "meaningEn": "A dolphin; the sea or joy.",
+    "exampleEn": "We saw dolphins from the boat. 🐬"
+  },
+  {
+    "emoji": "🐙",
+    "meaning": "Ahtapot; deniz yaşamı.",
+    "example": "Akvaryumda bir ahtapot vardı. 🐙",
+    "meaningEn": "An octopus; marine life.",
+    "exampleEn": "There was an octopus in the aquarium. 🐙"
+  },
+  {
+    "emoji": "🌵",
+    "meaning": "Kaktüs; çöl veya dayanıklılık.",
+    "example": "Kaktüsü çok sık sulama. 🌵",
+    "meaningEn": "A cactus; deserts or resilience.",
+    "exampleEn": "Don't water the cactus too often. 🌵"
+  },
+  {
+    "emoji": "🌴",
+    "meaning": "Palmiye; tatil veya tropik iklim.",
+    "example": "Palmiye altında dinleniyoruz. 🌴",
+    "meaningEn": "A palm tree; holidays or tropical places.",
+    "exampleEn": "We're relaxing under a palm tree. 🌴"
+  },
+  {
+    "emoji": "🌻",
+    "meaning": "Ayçiçeği; güneş veya neşe.",
+    "example": "Ayçiçeği tarlası çok güzeldi. 🌻",
+    "meaningEn": "A sunflower; sunshine or cheer.",
+    "exampleEn": "The sunflower field was beautiful. 🌻"
+  },
+  {
+    "emoji": "🌷",
+    "meaning": "Lale; bahar veya çiçek.",
+    "example": "Bahçedeki laleler açtı. 🌷",
+    "meaningEn": "A tulip; spring or flowers.",
+    "exampleEn": "The tulips in the garden have bloomed. 🌷"
+  },
+  {
+    "emoji": "🍀",
+    "meaning": "Dört yapraklı yonca; şans.",
+    "example": "Sınavında bol şans! 🍀",
+    "meaningEn": "A four-leaf clover; good luck.",
+    "exampleEn": "Good luck on your exam! 🍀"
+  },
+  {
+    "emoji": "🍁",
+    "meaning": "Akçaağaç yaprağı; sonbahar.",
+    "example": "Yapraklar kızarmaya başladı. 🍁",
+    "meaningEn": "A maple leaf; autumn.",
+    "exampleEn": "The leaves are turning red. 🍁"
+  },
+  {
+    "emoji": "🍇",
+    "meaning": "Üzüm; meyve veya hasat.",
+    "example": "Pazardan üzüm aldım. 🍇",
+    "meaningEn": "Grapes; fruit or harvest.",
+    "exampleEn": "I bought grapes at the market. 🍇"
+  },
+  {
+    "emoji": "🍉",
+    "meaning": "Karpuz; yaz veya serinlik.",
+    "example": "Sıcakta karpuz iyi gider. 🍉",
+    "meaningEn": "Watermelon; summer or refreshment.",
+    "exampleEn": "Watermelon is perfect in this heat. 🍉"
+  },
+  {
+    "emoji": "🍓",
+    "meaning": "Çilek; meyve veya tatlı.",
+    "example": "Çilekli pasta yaptım. 🍓",
+    "meaningEn": "A strawberry; fruit or dessert.",
+    "exampleEn": "I made a strawberry cake. 🍓"
+  },
+  {
+    "emoji": "🥝",
+    "meaning": "Kivi; meyve.",
+    "example": "Kahvaltıya kivi dilimledim. 🥝",
+    "meaningEn": "A kiwi fruit.",
+    "exampleEn": "I sliced a kiwi for breakfast. 🥝"
+  },
+  {
+    "emoji": "🥑",
+    "meaning": "Avokado; yiyecek.",
+    "example": "Tostuma avokado koydum. 🥑",
+    "meaningEn": "An avocado; food.",
+    "exampleEn": "I added avocado to my toast. 🥑"
+  },
+  {
+    "emoji": "🥕",
+    "meaning": "Havuç; sebze.",
+    "example": "Çorbaya havuç ekledim. 🥕",
+    "meaningEn": "A carrot; a vegetable.",
+    "exampleEn": "I added carrots to the soup. 🥕"
+  },
+  {
+    "emoji": "🌽",
+    "meaning": "Mısır; yiyecek veya hasat.",
+    "example": "Sahilde közlenmiş mısır yedik. 🌽",
+    "meaningEn": "Corn; food or harvest.",
+    "exampleEn": "We ate grilled corn by the beach. 🌽"
+  },
+  {
+    "emoji": "🥐",
+    "meaning": "Kruvasan; kahvaltı.",
+    "example": "Kahvenin yanında kruvasan aldım. 🥐",
+    "meaningEn": "A croissant; breakfast.",
+    "exampleEn": "I got a croissant with my coffee. 🥐"
+  },
+  {
+    "emoji": "🥨",
+    "meaning": "Pretzel; atıştırmalık.",
+    "example": "Yolculuk için pretzel aldık. 🥨",
+    "meaningEn": "A pretzel; a snack.",
+    "exampleEn": "We bought pretzels for the trip. 🥨"
+  },
+  {
+    "emoji": "🧀",
+    "meaning": "Peynir; yiyecek.",
+    "example": "Sandviçe peynir ekler misin? 🧀",
+    "meaningEn": "Cheese; food.",
+    "exampleEn": "Could you add cheese to the sandwich? 🧀"
+  },
+  {
+    "emoji": "🍜",
+    "meaning": "Erişte veya noodle; sıcak yemek.",
+    "example": "Akşam noodle yapalım. 🍜",
+    "meaningEn": "Noodles; a hot meal.",
+    "exampleEn": "Let's make noodles tonight. 🍜"
+  },
+  {
+    "emoji": "🍣",
+    "meaning": "Suşi; Japon mutfağı.",
+    "example": "Bu akşam suşi deneyelim. 🍣",
+    "meaningEn": "Sushi; Japanese cuisine.",
+    "exampleEn": "Let's try sushi tonight. 🍣"
+  },
+  {
+    "emoji": "🍦",
+    "meaning": "Dondurma; tatlı veya yaz.",
+    "example": "Bir külah dondurma alalım. 🍦",
+    "meaningEn": "Ice cream; dessert or summer.",
+    "exampleEn": "Let's get an ice cream cone. 🍦"
+  },
+  {
+    "emoji": "🧁",
+    "meaning": "Kap kek; tatlı veya kutlama.",
+    "example": "Doğum günü için kap kek yaptım. 🧁",
+    "meaningEn": "A cupcake; dessert or celebration.",
+    "exampleEn": "I baked cupcakes for the birthday. 🧁"
   }
 ]
