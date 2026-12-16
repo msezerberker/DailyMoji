@@ -27,18 +27,20 @@ object EmojiRepository {
     }
     fun forCategory(context: Context, category: String, date: LocalDate = DailyRules.day(LocalDateTime.now(),Preferences.hour(context))): Emoji {
         val current=today(context,date)
-        if(category.isEmpty() || current.category==category) return current
-        val pool=all(context).filter { it.category==category }
+        val groups=if(EmojiSource.isCollection(category)) Collections.read(context) else emptyMap()
+        if(category.isEmpty() || EmojiSource.matches(category,current.category,current.symbol,groups)) return current
+        val pool=all(context).filter { EmojiSource.matches(category,it.category,it.symbol,groups) }
         if(pool.isEmpty()) return current
         return pool[ Math.floorMod(date.toEpochDay(),pool.size.toLong()).toInt() ]
     }
     @Synchronized fun today(context: Context, date: LocalDate = DailyRules.day(LocalDateTime.now(), Preferences.hour(context))): Emoji {
         val full = all(context)
         val category = Preferences.category(context)
-        val catalog = full.filter { category.isEmpty() || it.category == category }.ifEmpty { full }
+        val groups=if(EmojiSource.isCollection(category)) Collections.read(context) else emptyMap()
+        val catalog = full.filter { EmojiSource.matches(category,it.category,it.symbol,groups) }.ifEmpty { full }
         val day = date.toString()
         val history = Preferences.history(context)
-        history[day]?.let { symbol -> full.find { it.symbol == symbol }?.let { return it } }
+        history[day]?.let { symbol -> full.find { it.symbol == symbol }?.let { if(!EmojiSource.isCollection(category) || it in catalog) return it } }
         val selected = DailyRules.choose(catalog.map { it.symbol }, history, date)
         val emoji = catalog.first { it.symbol == selected }
         Preferences.remember(context, day, emoji.symbol)

@@ -7,7 +7,7 @@ object Collections {
         val raw=Preferences.prefs(c).getString("collections","{}")?:"{}"
         return try{val o=JSONObject(raw);o.keys().asSequence().associateWith{k->val a=o.getJSONArray(k);(0 until a.length()).map{a.getString(it)}.toSet()}}catch(_:Exception){emptyMap()}
     }
-    private fun write(c:Context,m:Map<String,Set<String>>){val o=JSONObject();m.forEach{(k,v)->o.put(k,JSONArray(v.toList()))};Preferences.prefs(c).edit().putString("collections",o.toString()).apply()}
+    private fun write(c:Context,m:Map<String,Set<String>>){val o=JSONObject();m.forEach{(k,v)->o.put(k,JSONArray(v.toList()))};val p=Preferences.prefs(c);val editor=p.edit().putString("collections",o.toString());p.all.forEach{(k,v)->if((k=="category"||(k.startsWith("widget:")&&k.endsWith(":category")))&&v is String&&EmojiSource.isCollection(v)&&m[EmojiSource.name(v)].isNullOrEmpty()) editor.remove(k)};editor.apply()}
     fun create(c:Context,name:String){val n=name.trim();if(n.isNotEmpty()&&n.length<=60){val m=read(c);if(n !in m && m.size<100)write(c,m+(n to emptySet()))}}
     fun toggle(c:Context,name:String,symbol:String){val m=read(c);val s=m[name]?.toMutableSet()?:return;if(!s.add(symbol))s.remove(symbol);write(c,m+(name to s))}
     fun delete(c:Context,name:String)=write(c,read(c)-name)

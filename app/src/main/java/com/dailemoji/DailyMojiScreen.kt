@@ -35,7 +35,8 @@ fun DailyMojiScreen(c: Context, revision: Int, page: Int, onPage:(Int)->Unit, on
     val catalog=remember { EmojiRepository.all(c) }
     val current=remember(revision){EmojiRepository.today(c)}
     val categories=remember(revision) { listOf("")+catalog.map{it.category}.distinct().sorted() }
-    fun categoryName(v:String)=if(english) v.ifEmpty{"All"} else when(v){
+    val sources=remember(revision){categories+EmojiSource.options(Collections.read(c))}
+    fun categoryName(v:String)=if(EmojiSource.isCollection(v)) EmojiSource.label(v,english) else if(english) v.ifEmpty{"All"} else when(v){
         ""->"Tümü"; "Smileys & Emotion"->"Yüzler ve duygular"; "People & Body"->"İnsanlar ve beden"; "Animals & Nature"->"Hayvanlar ve doğa"; "Food & Drink"->"Yiyecek ve içecek"; "Travel & Places"->"Seyahat ve yerler"; "Activities"->"Etkinlikler"; "Objects"->"Nesneler"; "Symbols"->"Semboller"; "Flags"->"Bayraklar"; else->v
     }
     val tabs=listOf(tr("Bugün","Today"),tr("Geçmiş","History"),tr("Favori","Favorites"),tr("Ayarlar","Settings"),tr("Ara","Search"),tr("Öğren","Learn"))
@@ -70,31 +71,35 @@ fun DailyMojiScreen(c: Context, revision: Int, page: Int, onPage:(Int)->Unit, on
                         }
                     }
                     3 -> Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(vertical=12.dp),verticalArrangement=Arrangement.spacedBy(10.dp)) {
-                        Text(tr("Widget ön izlemesi","Widget preview"),style=MaterialTheme.typography.titleLarge)
-                        WidgetPreview(current,english,theme,previewFont,previewOpacity,Preferences.showMeaning(c),Preferences.showExample(c),Preferences.showSecondary(c))
+                        SettingsSection("⚙",tr("Genel","General"),tr("Dil, tema, emoji kaynağı ve saat","Language, theme, source and hour")) {
                         Choice(tr("Dil","Language"),if(english)"English" else "Türkçe",listOf("Türkçe","English"),{it}){Preferences.setEnglish(c,it=="English");onChange()}
                         Choice(tr("Tema","Theme"),theme,listOf("dark","amoled","pastel","light","transparent"),{it}){Preferences.setTheme(c,it);onChange()}
-                        Choice(tr("Günlük kategori","Daily category"),Preferences.category(c),categories,::categoryName){Preferences.setCategory(c,it);onChange()}
+                        Choice(tr("Günlük emoji kaynağı","Daily emoji source"),Preferences.category(c),sources,::categoryName){Preferences.setCategory(c,it);onChange()}
                         Choice(tr("Değişim saati","Refresh hour"),Preferences.hour(c).toString(),(0..23).map{it.toString()},{it.padStart(2,'0')+":00"}){Preferences.setHour(c,it.toInt());onChange()}
+                        }
+                        SettingsSection("🎨",tr("Widget görünümü","Widget appearance"),tr("Ön izleme, renkler ve içerik","Preview, colors and content")) {
+                        WidgetPreview(current,english,theme,previewFont,previewOpacity,Preferences.showMeaning(c),Preferences.showExample(c),Preferences.showSecondary(c),WidgetOverrides.look(c,0))
                         SettingSlider(tr("Yazı boyutu","Font size"),Preferences.fontPercent(c),85..125,{previewFont=it}){Preferences.setInt(c,"fontPercent",it);onChange()}
                         SettingSlider(tr("Opaklık","Opacity"),Preferences.opacity(c),0..100,{previewOpacity=it}){Preferences.setInt(c,"opacity",it);onChange()}
                         Toggle(tr("Anlam","Meaning"),Preferences.showMeaning(c)){Preferences.setBool(c,"showMeaning",it);onChange()}
                         Toggle(tr("Kullanım örneği","Example"),Preferences.showExample(c)){Preferences.setBool(c,"showExample",it);onChange()}
                         Toggle(tr("İkinci dilde isim","Secondary name"),Preferences.showSecondary(c)){Preferences.setBool(c,"showSecondary",it);onChange()}
                         LookSettings(c,0,revision,onChange)
-                        HorizontalDivider()
-                        RainSettings(c,revision,onChange)
-                        CollectionSettings(c,revision,catalog,onChange)
-                        Text(tr("Widget başına ayarlar","Individual widgets"),style=MaterialTheme.typography.titleLarge)
-                        IndividualWidgets(c,revision,categories,::categoryName,onChange)
-                        HorizontalDivider()
+                        }
+                        SettingsSection("✨","Emoji Rain",tr("Efekt, hız, yoğunluk ve izin","Effects, speed, density and permission")) { RainSettings(c,revision,onChange) }
+                        SettingsSection("📁",tr("Koleksiyonlar","Collections"),tr("Kişisel emoji kaynakları","Personal emoji sources")) { CollectionSettings(c,revision,catalog,onChange) }
+                        SettingsSection("▦",tr("Bağımsız widgetlar","Individual widgets"),tr("Her widget için ayrı ayarlar","Separate settings per widget")) { IndividualWidgets(c,revision,sources,::categoryName,onChange) }
+                        SettingsSection("🔔",tr("Bildirimler","Notifications"),tr("Günlük hatırlatma","Daily reminder")) {
                         Toggle(tr("Günün emojisi bildirimi","Daily emoji notification"),DailyNotification.enabled(c),onNotifications)
                         Text(tr("Android pil yönetimi güncellemeyi geciktirebilir.","Android battery management may delay refreshes."))
+                        }
+                        SettingsSection("↻",tr("Yedekleme ve güncelleme","Backup and updates"),tr("JSON, sürüm ve veri seti","JSON, version and catalog")) {
                         OutlinedButton(onClick={onBackup(true)}){Text(tr("JSON dışa aktar","Export JSON"))}
                         OutlinedButton(onClick={onBackup(false)}){Text(tr("JSON geri yükle","Restore JSON"))}
                         OutlinedButton(onClick=onUpdates){Text(tr("Güncellemeleri kontrol et","Check for updates"))}
                         Text(tr("Emoji sayısı: ","Emoji count: ")+catalog.size)
                         Text("Unicode CLDR • unicode.org")
+                        }
                     }
                     4 -> Column(Modifier.weight(1f).padding(top=12.dp)) {
                         OutlinedTextField(query,{query=it},Modifier.fillMaxWidth(),singleLine=true,label={Text(tr("Emoji veya kelime ara","Search emoji or keyword"))})
@@ -170,7 +175,7 @@ fun DailyMojiScreen(c: Context, revision: Int, page: Int, onPage:(Int)->Unit, on
             LookSettings(c,id,revision,onChange)
             Choice(if(english)"Theme" else "Tema",cfg.theme,listOf("dark","amoled","pastel","light","transparent"),{it}){WidgetOverrides.set(c,id,cfg.copy(theme=it));onChange()}
             Choice(if(english)"Language" else "Dil",if(cfg.english)"English" else "Türkçe",listOf("Türkçe","English"),{it}){WidgetOverrides.set(c,id,cfg.copy(english=it=="English"));onChange()}
-            Choice(if(english)"Category" else "Kategori",cfg.category,categories,categoryName){WidgetOverrides.set(c,id,cfg.copy(category=it));onChange()}
+            Choice(if(english)"Emoji source" else "Emoji kaynağı",cfg.category,categories,categoryName){WidgetOverrides.set(c,id,cfg.copy(category=it));onChange()}
             TextButton(onClick={WidgetOverrides.reset(c,id);onChange()}){Text(if(english)"Use global defaults" else "Genel ayarlara dön")}
         }}
     }

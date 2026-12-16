@@ -75,7 +75,7 @@ internal class RainView(c:Context,private val symbol:String,private val config:R
             "confetti"->P(random.nextFloat()*width,-s,drift,speed*.6f,s*.7f,life,life,angle)
             "spiral"->P(width*.5f,height*.5f,cos(angle)*speed,sin(angle)*speed,s,life,life,angle)
             "bubble"->P(random.nextFloat()*width,height+s,drift,-speed*.65f,s,life,life,angle)
-            "gravity"->P(width*.5f,height*.25f,cos(angle)*speed*1.5f,-abs(sin(angle))*speed*2,s,life,life,angle)
+            "gravity"->P(s+random.nextFloat()*(width-2*s).coerceAtLeast(0f),s+random.nextFloat()*height*.15f,drift*.5f,-speed*.25f,s,life,life,angle)
             else->when(edge){0->P(random.nextFloat()*width,-s,drift,speed,s,life,life,angle);1->P(random.nextFloat()*width,height+s,drift,-speed,s,life,life,angle);2->P(-s,random.nextFloat()*height,speed,drift,s,life,life,angle);else->P(width+s,random.nextFloat()*height,-speed,drift,s,life,life,angle)}
         }
         particles.add(p)
@@ -91,11 +91,17 @@ internal class RainView(c:Context,private val symbol:String,private val config:R
         while(iter.hasNext()){
             val p=iter.next();p.life-=dt
             when(config.effect){
-                "gravity"->p.vy+=380f*d*dt
+                "gravity"->p.vy+=380f*d*(config.speed/100f)*dt
                 "spiral"->{val x=p.vx;val a=2f*dt;p.vx=x*cos(a)-p.vy*sin(a);p.vy=x*sin(a)+p.vy*cos(a)}
                 "bubble","confetti"->p.vx+=sin(elapsed*3+p.phase)*25*d*dt
             }
             p.x+=p.vx*dt;p.y+=p.vy*dt
+            if(config.effect=="gravity") {
+                val floor=(height-p.size*.6f).coerceAtLeast(0f)
+                if(p.y>floor && p.vy>0f){p.y=floor;p.vy=if(p.vy>35*d)-p.vy*.48f else 0f;p.vx*=.8f}
+                val left=p.size*.5f;val right=(width-left).coerceAtLeast(left)
+                if(p.x<left){p.x=left;p.vx=abs(p.vx)*.6f}else if(p.x>right){p.x=right;p.vx=-abs(p.vx)*.6f}
+            }
             if(p.life<=0||p.x< -p.size*2||p.x>width+p.size*2||p.y< -p.size*2||p.y>height+p.size*2){iter.remove();continue}
             paint.textSize=p.size;paint.alpha=(255*(p.life/.6f).coerceIn(0f,1f)).toInt()
             canvas.save()

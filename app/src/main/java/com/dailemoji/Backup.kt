@@ -26,7 +26,8 @@ object Backup {
         val data = root.getJSONObject("data")
         val catalog = EmojiRepository.all(context)
         val symbols = catalog.map { it.symbol }.toSet()
-        val categories = catalog.map { it.category }.toSet() + ""
+        val savedGroups=JSONObject(data.optString("collections","{}"))
+        val categories = catalog.map { it.category }.toSet() + "" + savedGroups.keys().asSequence().filter{n->val a=savedGroups.getJSONArray(n);(0 until a.length()).any{a.getString(it) in symbols}}.map(EmojiSource::collection).toList()
         val editor = Preferences.prefs(context).edit().clear()
         for(key in data.keys()) {
             val value = data.get(key)

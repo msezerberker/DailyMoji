@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.6.3
+- Group settings into collapsible sections.
+- Allow non-empty personal collections as exclusive global and per-widget emoji sources; validate backup source keys.
+- Gravity effect now falls and bounces within screen boundaries.
+- Preserve widget tap routing and overlay lifecycle.
+
 ## 0.6.2
 - Restore the entire widget card as an app launch target while keeping the sparkle button a separate broadcast action.
 
