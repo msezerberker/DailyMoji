@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.7.0
+- Separate practice and scores into learning tabs, with repeatable five-question rounds excluding the daily emoji.
+- Preserve legacy quiz results; persist round totals in JSON backups.
+
 ## 0.6.4
 - Synchronize Today with the selected global source and with the individual widget used to open the app.
 

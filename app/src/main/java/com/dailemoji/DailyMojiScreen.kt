@@ -110,19 +110,7 @@ fun DailyMojiScreen(c: Context, revision: Int, page: Int, onPage:(Int)->Unit, on
                             ListItem(headlineContent={Text(e.title(english))},leadingContent={Text(e.symbol,fontSize=28.sp)},modifier=Modifier.clickable{selected=e})
                         }}
                     }
-                    5 -> {
-                        val day=DailyRules.day(LocalDateTime.now(),Preferences.hour(c)).toString()
-                        val scores=remember(revision){Preferences.quizResults(c)}
-                        val choices=remember(day,current,english){val random=Random(day.hashCode());(catalog.filter{it.symbol!=current.symbol&&it.title(english)!=current.title(english)}.distinctBy{it.title(english)}.shuffled(random).take(3)+current).shuffled(random)}
-                        Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(vertical=16.dp),verticalArrangement=Arrangement.spacedBy(12.dp)){
-                            Text(tr("Günlük mini test","Daily quiz"),style=MaterialTheme.typography.headlineSmall)
-                            Text(tr("Doğru: ","Correct: ")+scores.values.count{it}+" / "+scores.size)
-                            DiscoveryStats(c,catalog,revision)
-                            Text(current.symbol,fontSize=64.sp)
-                            if(day in scores){Text(if(scores[day]==true)tr("Doğru!","Correct!") else tr("Bugünün testi tamamlandı.","Today's quiz is complete."));Text(current.title(english));Text(current.description(english))}
-                            else {Text(tr("Bu emojinin adı nedir?","What is this emoji called?"));choices.forEach{e->OutlinedButton(onClick={Preferences.recordQuiz(c,day,e.symbol==current.symbol);onChange()},modifier=Modifier.fillMaxWidth()){Text(e.title(english))}}}
-                        }
-                    }
+                    5 -> LearningScreen(c,catalog,current.symbol,english,revision,Modifier.weight(1f))
                 }
             }
         }

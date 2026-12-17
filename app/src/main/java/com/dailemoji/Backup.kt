@@ -66,6 +66,13 @@ object Backup {
                     require(value is String)
                     if(value in symbols) editor.putString(key,value)
                 }
+                key.startsWith("learning:") -> {
+                    LocalDate.parse(key.removePrefix("learning:"))
+                    require(value is String)
+                    val parts=value.split(",").map{it.toIntOrNull()?:error("Invalid learning score")}
+                    require(parts.size==3&&parts[1] in 1..1000000&&parts[0] in 0..parts[1]&&parts[2] in 1..parts[1]&&parts[1].toLong()<=parts[2].toLong()*LearningRules.ROUND_SIZE)
+                    editor.putString(key,value)
+                }
                 key.startsWith("quiz:") -> {
                     LocalDate.parse(key.removePrefix("quiz:"))
                     require(value is Boolean)
